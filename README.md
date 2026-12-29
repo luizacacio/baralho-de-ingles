@@ -14,7 +14,7 @@ An English-learning app for Brazilian Portuguese speakers. It combines spaced re
 - **Speaking.** Say the sentence and see which words were missed. Your first and latest recordings are kept, so you can hear your progress.
 - **Tutor.** Finds patterns in your mistakes and adds reinforcement cards.
 - **Teacher in Claude or ChatGPT.** An MCP server lets the assistant you already use read your mistakes and send cards and texts to the app. See [server](server/README.md).
-- **Reading.** Generated texts at your level, with audio and comprehension questions. Read a text aloud to get a score, your speed and the words to practise. Tap a word to make a card.
+- **Reading.** Generated texts at your level, with audio and a translation for every word you tap. Read aloud and see each mistake as it happens: say the word again to fix it. Tap a word to make a card.
 
 ## Screenshots
 

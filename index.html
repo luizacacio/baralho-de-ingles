@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Baralho de inglês</title>
-<meta name="claude:search" content="App para aprender inglês do zero, com repetição espaçada como o Anki e um professor de IA. Tem teste de nível de A1 a C2, trilha de vocabulário, baralhos por tema, treino de fala com correção palavra por palavra, textos por nível com perguntas e nota para a leitura em voz alta e tela de evolução. Visual azul vivo com detalhes em amarelo e um grande cartão.">
+<meta name="claude:search" content="App para aprender inglês do zero, com repetição espaçada como o Anki e um professor de IA. Tem teste de nível de A1 a C2, trilha de vocabulário, baralhos por tema, treino de fala com correção palavra por palavra, textos por nível com tradução ao toque e correção da leitura em tempo real e tela de evolução. Visual azul vivo com detalhes em amarelo e um grande cartão.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1117);--sun:light-dark(#2f4bff,#263fd6);--pop:#ffd23f;--ink:light-dark(#141826,#f2f4fb);--card:light-dark(#fff,#1a1d27);--soft:light-dark(#e8ecff,#2a2f40);--mut:light-dark(#545b72,#a9b0c4);--blue:light-dark(#2f4bff,#8ea2ff);--on:light-dark(#fff,#0f1430);--red:light-dark(#c4243a,#ff93a0);--line:light-dark(#14182622,#ffffff26)}
@@ -47,29 +47,29 @@ nav svg,#gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-wi
 <style>
 #card{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,44px);min-height:min(56vh,470px);display:flex;flex-direction:column;gap:14px;box-shadow:9px 9px 0 -1px var(--soft),10px 10px 0 0 var(--line);margin:14px 10px 22px 0}
 #pt{font-size:clamp(20px,3vw,26px);line-height:1.25;margin:0;font-weight:500}#en{font-size:clamp(28px,5vw,46px);line-height:1.12;font-weight:800;margin:0;max-width:none;text-wrap:balance}
-#en .bad{color:var(--red);text-decoration:underline wavy 2px;text-underline-offset:7px}#card .foot{margin-top:auto}
+#en .bad{color:var(--red);text-decoration:underline wavy 2px;text-underline-offset:7px}#card .foot{margin-top:auto}#card.ent>div:first-child{order:-2}#card.ent #en{order:-1}#card.ent.open #pt{font-size:clamp(22px,3.6vw,32px);font-weight:700}#card.ent:not(.open) #pt{color:var(--mut)}
 #grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}#grades button{padding:8px 4px;line-height:1.2}#grades span{display:block;font-weight:500;font-size:14px}
 .live{background:var(--red)!important;color:var(--card)!important}#why{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px 14px;max-width:none}#v-revisar>.track{background:#ffffff40}#v-revisar>.track i{background:var(--pop)}.sun button:not(.main):not(#card button){background:var(--card)}.sun .seg button[aria-pressed=true]{background:var(--pop)!important;color:#141826}
-@media(max-width:480px){#grades{grid-template-columns:1fr 1fr}#talk{flex:1 1 100%}}
+#card.ent #show{order:-1}@media(max-width:480px){#grades{grid-template-columns:1fr 1fr}#card:not(.ent) #talk,#card.ent #show{flex:1 1 100%}}
 </style>
 <section id="v-revisar" class="in" hidden style="padding-top:12px">
-<div class="row sp"><label for="sd" class="small" style="flex:0 1 280px">Baralho<select id="sd"></select></label><span class="row seg" role="group" aria-label="Modo"><button id="mRec">Lembrar</button><button id="mRep">Repetir</button></span></div>
+<div class="row sp"><label for="sd" class="small" style="flex:0 1 280px">Baralho<select id="sd"></select></label><span class="row seg" role="group" aria-label="Modo"><button id="mEnt">Entender</button><button id="mRec">Falar</button><button id="mRep">Repetir</button></span></div>
 <p id="left" class="small" style="margin-top:12px"></p><div class="track" role="presentation"><i id="prog" style="width:0"></i></div>
 <div id="card"><div><span id="kind" class="chip"></span></div><p id="pt"></p><p id="en"></p><p id="note" class="mut"></p>
 <div id="res" role="status" hidden><p id="heard"></p></div><p id="why" hidden></p>
 <div class="foot"><div class="row" id="acts"><button id="talk" class="main">Falar em inglês</button><button id="show">Mostrar resposta</button><button id="play">Ouvir</button><button id="slow">Ouvir devagar</button><button id="mine" hidden>Ouvir minha voz</button><button id="ask" hidden>Explicar meu erro</button></div>
 <div id="grades" hidden></div><button id="more" class="main" hidden>Montar mais cartões</button></div></div>
-<div class="row"><button id="undo" disabled>Desfazer última nota</button><button id="enrec">Ativar gravação da minha voz</button></div><p id="voz" class="small"></p></section>
+<div class="row"><button id="undo" disabled>Desfazer última nota</button><button id="enrec">Ativar gravação da minha voz</button><button id="offrec" hidden>Parar de gravar minha voz</button></div><p id="voz" class="small"></p></section>
 
-<style>#text{font-size:20px;line-height:1.75;white-space:pre-wrap;max-width:62ch}#text b{font-weight:inherit;cursor:pointer;border-radius:4px}#text b:hover{background:var(--soft)}#text b.on{background:var(--blue);color:var(--on)}#text b.hit{box-shadow:inset 0 -3px var(--blue)}#text b.miss{color:var(--red);text-decoration:underline wavy 2px;text-underline-offset:5px}#text b.on{color:var(--on)}#rbar{position:sticky;bottom:14px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}#rst:not(:empty){background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:12px}@media(max-width:760px){#rbar{bottom:86px}}#rnum{display:flex;flex-wrap:wrap;gap:8px 32px}#rnum b{display:block;font-size:44px;line-height:1.1}#rmiss{display:flex;flex-wrap:wrap;gap:8px}#rmiss button{font-weight:500}#rwhy{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px 14px;max-width:none}.q{border:0;padding:0;margin:16px 0}.q button{display:block;width:100%;text-align:left;margin-top:8px;font-weight:500}.q .yes{outline:3px solid var(--blue);font-weight:700}.q .no{color:var(--red);text-decoration:line-through}</style>
+<style>#text{font-size:20px;line-height:1.75;white-space:pre-wrap;max-width:62ch}#text b{font-weight:inherit;cursor:pointer;border-radius:4px}#text b:hover{background:var(--soft)}#text b.hit{box-shadow:inset 0 -3px var(--blue)}#text b.miss{color:var(--red);text-decoration:underline wavy 2px;text-underline-offset:5px}#text b.now{outline:3px solid var(--blue);outline-offset:3px;border-radius:9px}#text b.mk,#rmiss .mk{background:var(--pop);color:#141826}#rbar{position:sticky;bottom:14px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0;padding:8px;width:fit-content;max-width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:18px}#tadd{background:var(--pop);color:#141826}#rst:not(:empty){padding:0 8px;font-weight:700}@media(max-width:760px){#rbar{bottom:80px}#rbar button{padding-inline:13px}}#rnum{display:flex;flex-wrap:wrap;gap:8px 32px}#rnum b{display:block;font-size:44px;line-height:1.1}#rmiss{display:flex;flex-wrap:wrap;gap:8px}#rmiss button{font-weight:500}#rwhy{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px 14px;max-width:none}#tbody{position:relative}#tip{position:absolute;z-index:3;margin:0;width:max-content;max-width:min(280px,calc(100% - 24px));background:var(--ink);color:var(--bg);padding:7px 13px;border-radius:12px;font-weight:700;line-height:1.3;pointer-events:none}.q{border:0;padding:0;margin:16px 0}.q button{display:block;width:100%;text-align:left;margin-top:8px;font-weight:500}.q .yes{outline:3px solid var(--blue);font-weight:700}.q .no{color:var(--red);text-decoration:line-through}</style>
 <section id="v-ler" class="in" hidden style="padding-top:28px">
 <div id="lib"><h2>Leitura</h2><p>Textos no seu nível. Quando você sobe de nível, eles sobem junto.</p>
 <div class="box"><form id="tgen"><label for="ttopic">Sobre o que você quer ler? (opcional)<input id="ttopic" maxlength="150" placeholder="Ex.: um dia de trabalho em Oslo"></label><button class="main" id="tbtn">Criar texto no meu nível</button></form></div><div id="tlist"></div></div>
 <div id="reader" hidden><button id="back" class="ghost">Voltar aos textos</button><h2 id="tt" style="margin-top:18px"></h2><p id="tm" class="mut"></p>
 <div class="row"><button id="tplay" class="main">Ouvir o texto</button><button id="tslow">Ouvir devagar</button><button id="tstop">Parar</button></div>
-<div class="box"><div id="text"></div></div><p class="mut small">Toque numa palavra para ouvir e transformá-la em cartão.</p><button id="tword" class="main" hidden></button>
-<div id="rbar"><button id="aloud" class="main big">Ler em voz alta</button><button id="enrec2">Gravar minha voz também</button><span id="rst" role="status"></span></div><p id="rno" class="small mut" hidden>Para ler em voz alta e receber nota, abra o app no Chrome do computador.</p>
-<div id="rres" class="box" hidden><div id="rnum"></div><p id="rmsg"></p><div id="rmiss"></div><div class="row" style="margin-top:14px"><button id="rplay">Ouvir minha leitura</button><button id="rfirst">Ouvir a primeira vez</button><button id="rask">Explicar meus erros</button><button id="rcards">Criar cartões das palavras</button></div><p id="rwhy" hidden></p><p class="mut small">A nota mostra quantas palavras o reconhecimento de voz entendeu. Ela não mede o sotaque nem cada som, e o reconhecimento às vezes erra.</p></div><div id="quiz"></div><button id="read">Marcar como lido</button></div></section>
+<div class="box" id="tbody"><div id="text"></div><p id="tip" role="status" hidden></p></div><p class="mut small">Toque numa palavra para ver a tradução e marcá-la para o baralho. Na leitura em voz alta, o erro aparece na hora: repita a palavra para corrigir.</p>
+<button id="enrec2">Gravar minha voz também</button><div id="rbar"><button id="aloud" class="main">Ler em voz alta</button><button id="tadd" hidden></button><span id="rst" role="status"></span></div><p id="rno" class="small mut" hidden>Para ler em voz alta e receber nota, abra o app no Chrome do computador.</p>
+<div id="rres" class="box" hidden><div id="rnum"></div><p id="rmsg"></p><div id="rmiss"></div><div class="row" style="margin-top:14px"><button id="rplay">Ouvir minha leitura</button><button id="rfirst">Ouvir a primeira vez</button><button id="rask">Explicar meus erros</button><button id="rcards">Marcar todas</button></div><p id="rwhy" hidden></p><p id="rhow" class="mut small" hidden></p><p class="mut small">A nota mostra quantas palavras o reconhecimento de voz entendeu. Ela não mede o sotaque nem cada som, e o reconhecimento às vezes erra.</p></div><button id="read">Marcar como lido</button></div></section>
 
 <style>#trail{display:grid;gap:10px}#trail .box{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}#trail .track{grid-column:1/-1}#trail .lock{opacity:.62}#list>div{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}#list>div:first-child{border:0}#list p{margin:0}@media(max-width:480px){#list>div,#trail .box{display:block}#list .row,#trail button{margin-top:8px}#trail .track{margin-top:10px}}</style>
 <section id="v-baralho" class="in" hidden style="padding-top:28px"><h2>Baralhos</h2>
@@ -156,8 +156,8 @@ const BANK=[['She ___ from Brazil.','is','are','am'],['I ___ coffee every mornin
 ['If I had known, I ___ you.','would have told','would tell','had told'],['The report ___ by the time you arrive.','will have been finished','will finish','has finished'],['He is used to ___ under pressure.','working','work','worked'],
 ['Not only ___ late, but he also forgot the files.','was he','he was','he is'],["I'd rather you ___ anyone yet.","didn't tell","don't tell","won't tell"],['The deal fell ___ at the last minute.','through','over','out'],
 ['Little ___ that the system had already failed.','did they know','they knew','they did know'],['His answer was a thinly ___ threat.','veiled','covered','wrapped'],['___ it not for the backup, we would have lost everything.','Were','Had','Should']];
-let db,sample,dic,tts,uid,cards=[],texts=[],decks={},tries={},days={},coach=null,reads={},S={limit:10},loaded=false,cur=null,open=false,mode='rec',heard='',last=null,busy=false,recOn=false,recorder,stream,clips={},view='hoje',word='',micBad=false,chain=Promise.resolve(),timer,study='',only='',tid='',tlv='',T=null,working=false;
-try{mode=localStorage.mode||'rec';recOn=localStorage.recOn==='1'}catch{}
+let db,sample,dic,tts,uid,cards=[],texts=[],decks={},tries={},days={},coach=null,reads={},marks=new Set(),S={limit:10},loaded=false,cur=null,open=false,mode='ent',heard='',last=null,busy=false,recOn=false,recorder,stream,clips={},view='hoje',micBad=false,chain=Promise.resolve(),timer,study='',only='',tid='',tlv='',T=null,working=false;
+try{mode=localStorage.modo||'ent';recOn=localStorage.recOn==='1'}catch{}
 const keep=(k,v)=>{try{localStorage[k]=v}catch{}};
 let mt;const say=(t,ms=6000)=>{$('msg').textContent=t;$('msg').hidden=!t;clearTimeout(mt);if(t&&ms)mt=setTimeout(()=>$('msg').hidden=true,ms)};
 const save=f=>chain=chain.then(f).catch(e=>say(e.code==='quota_exceeded'?'O espaço do app encheu. Apague cartões antigos.':'Não consegui salvar. Confira a internet e tente de novo.'));
@@ -177,7 +177,8 @@ async function speak(t,rate=1){
 }
 let au=null,auEnd=null;
 const stopClip=()=>{if(au){au.pause();au=null}auEnd?.();auEnd=null};
-const hush=()=>{stopClip();try{tts?.stop()}catch{}self.speechSynthesis?.cancel()};
+let reading=0;
+const hush=()=>{stopClip();reading=0;circle(-1);try{tts?.stop()}catch{}self.speechSynthesis?.cancel()};
 
 /* criar cartões */
 async function newCards(btn,ask,n,deck,name){
@@ -234,17 +235,20 @@ function drawSel(){const o='<option value="">Todos os baralhos</option>'+ids().m
 $('sd').onchange=()=>{study=$('sd').value;cur=null;drawCard()};
 function drawCard(){
   if(!loaded)return;drawSel();if(!cur||!card())pickNext();
-  const c=card(),novo=c&&!c.reps,rep=mode==='rep'||novo,see=open||rep,q=Q(),done=days[key(Date.now())]?.n||0;
-  $('mRec').setAttribute('aria-pressed',mode!=='rep');$('mRep').setAttribute('aria-pressed',mode==='rep');
+  const c=card(),novo=c&&!c.reps,ent=mode==='ent',rep=!ent&&(mode==='rep'||novo),see=open||rep||ent,q=Q(),done=days[key(Date.now())]?.n||0;
+  $('mEnt').setAttribute('aria-pressed',ent);$('mRec').setAttribute('aria-pressed',mode==='rec');$('card').className=ent&&c?'ent'+(open?' open':''):'';if(!busy)$('talk').textContent=ent?'Ler em voz alta':'Falar em inglês';$('mRep').setAttribute('aria-pressed',mode==='rep');
   $('left').textContent=q.length?done+' feitos hoje, '+q.length+(q.length===1?' restante':' restantes'):done+' feitos hoje';$('prog').style.width=(q.length||done?100*done/(done+q.length):0)+'%';
   $('undo').disabled=!last;$('acts').hidden=!c;$('grades').hidden=!c||!open;$('kind').hidden=!c;const wait=!c&&pool().some(x=>!x.reps);$('more').hidden=!!c||!wait&&(!study||!sample);if(!working)$('more').textContent=wait?'Ver mais 10 novos hoje':'Montar mais cartões';
   if(!c){$('pt').textContent='';$('en').textContent=cards.length?'Acabou por agora.':'Seu baralho está vazio.';$('note').textContent=cards.length?(newLeft()<=0?'Você já viu os cartões novos de hoje. Dá para aumentar em Ajustes, ou praticar em Ler.':'Os cartões voltam no dia certo. Aproveite para ler um texto.'):'Abra o primeiro grupo da trilha em Baralhos.';$('res').hidden=$('why').hidden=true;return}
-  $('kind').textContent=nameOf(deckOf(c))+(novo?' · novo, ouça e repita':'');$('pt').textContent=c.pt;$('note').textContent=open||novo?c.note||'':'';
+  $('kind').textContent=nameOf(deckOf(c))+(novo?ent?' · novo':' · novo, ouça e repita':'');
+  // cartão feito sem IA: a frase do texto com uma palavra escondida
+  const lac=c.pt.startsWith('Complete: ')&&/“(.+?)”(?:, que aqui quer dizer: (.+)\.$)?/.exec(c.note||'');
+  $('pt').textContent=!ent?c.pt:lac?(open?lac[1]+' = '+(lac[2]||'ainda sem tradução'):'O que quer dizer “'+lac[1]+'” nesta frase?'):open?c.pt:'O que quer dizer em português?';$('note').textContent=(open||rep&&novo)&&!(ent&&lac)?c.note||'':'';
   const cmp=heard?compare(c.en,heard):null;
   if(see){let n=0;$('en').innerHTML=c.en.split(/\s+/).map(w=>{const k=words(w).length;const bad=cmp&&k&&cmp.ok.slice(n,n+k).includes(false);n+=k;return bad?`<span class="bad">${esc(w)}</span>`:esc(w)}).join(' ')}
   else $('en').textContent='Como se diz em inglês?';
   $('res').hidden=!heard;if(cmp)$('heard').textContent='Ouvi: “'+heard+'” · '+(cmp.score===100?'todas as palavras certas':cmp.score+'% de acerto');
-  $('show').hidden=open;$('show').textContent=rep?'Dar nota':'Mostrar resposta';$('play').hidden=$('slow').hidden=!see;$('talk').hidden=!dic;
+  $('show').hidden=open;$('show').classList.toggle('main',ent);$('talk').classList.toggle('main',!ent);$('show').textContent=rep?'Dar nota':'Mostrar resposta';$('play').hidden=$('slow').hidden=!see;$('talk').hidden=!dic;
   $('ask').hidden=!(sample&&cmp&&cmp.score<100);$('mine').hidden=!clips[c.id]?.length;
   if(open)$('grades').innerHTML=['Errei','Difícil','Bom','Fácil'].map((t,g)=>`<button data-g="${g}"${g===2?' class="main"':''}>${t}<span>${gap(c,g)}</span></button>`).join('');
   $('enrec').hidden=recOn||!dic||micBad||!uid;
@@ -261,7 +265,7 @@ $('grades').onclick=e=>{const b=e.target.closest('button');if(b)grade(+b.dataset
 $('undo').onclick=undo;$('show').onclick=()=>{open=true;drawCard()};
 $('play').onclick=()=>speak(card().en);$('slow').onclick=()=>speak(card().en,.75);
 $('more').onclick=async()=>{if(pool().some(x=>!x.reps)){extra+=10-Math.min(0,newLeft());return drawCard()}if(await newCards($('more'),'Crie mais 8 cartões para o baralho '+JSON.stringify(nameOf(study))+', um pouco mais difíceis que os atuais.',8,study))drawCard()};
-const setMode=m=>{mode=m;keep('mode',m);drawCard()};$('mRec').onclick=()=>setMode('rec');$('mRep').onclick=()=>setMode('rep');
+const setMode=m=>{mode=m;keep('modo',m);open=false;drawCard()};$('mEnt').onclick=()=>setMode('ent');$('mRec').onclick=()=>setMode('rec');$('mRep').onclick=()=>setMode('rep');
 
 /* ouvir a fala */
 let parts='',partial='',sink=null,chunks=[];
@@ -271,7 +275,7 @@ function listen(o){
   if(busy){dic.stop().catch(()=>{});return}
   hush();busy=true;parts=partial='';sink=o;sink.idle=o.btn.textContent;
   btnTxt('Abrindo o microfone…');const p=dic.start({language:'en',...(self.claude?.local?.rec?{record:!!(o.rec&&recOn)}:{})});
-  p.then(()=>{arm(o.quiet*6);o.t0=Date.now();if(o.rec&&recOn)startRec(o.bits)}).catch(e=>{clearTimeout(timer);busy=false;btnTxt(sink.idle);
+  p.then(()=>{o.ready?.();arm(o.quiet*6);o.t0=Date.now();if(o.rec&&recOn)startRec(o.bits)}).catch(e=>{clearTimeout(timer);busy=false;btnTxt(sink.idle);
     say(e.code==='not_granted'?'O microfone está bloqueado. Libere em Permissões do app.':e.code==='rate_limited'?'Muitas tentativas seguidas. Espere um pouco.':e.code==='dismissed'||e.code==='stopped'?'':'Não consegui ouvir agora. Você ainda pode continuar sem falar.')});
 }
 const now2=()=>(parts+' '+partial).trim();
@@ -292,7 +296,7 @@ async function finish(id,said){
   const kept=list.length>20?[list[0],...list.slice(-19)]:list;tries[id]=kept;save(()=>db.doc('attempts/'+id).set({en:c.en,list:kept}));
   if(clip&&uid){let cs=await getClips(id);cs=[...cs,{at,score:s,...clip}];while(cs.length>5||(cs.length>2&&JSON.stringify(cs).length>(self.claude?.local?3e6:220000)))cs.splice(1,1);
     if(JSON.stringify(cs).length<(self.claude?.local?3e6:250000)){clips[id]=cs;save(()=>db.doc('data/users/'+uid+'/'+id).set({clips:cs}))}}
-  if(cur===id){heard=said;open=true;drawCard()}
+  if(cur===id){heard=said;if(mode!=='ent')open=true;drawCard()}
 }
 async function startRec(bits=24000){if(self.claude?.local?.app)return;
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!busy){stream.getTracks().forEach(t=>t.stop());return}
@@ -312,7 +316,8 @@ $('mine').onclick=()=>$('mine')._on?stopClip():playClip(clips[cur].at(-1),$('min
 $('enrec').onclick=$('enrec2').onclick=async()=>{if(busy)return;keep('recOn','1');if(self.claude?.local?.rec){recOn=true;say('Pronto. Cada frase falada agora fica guardada só neste celular.');drawCard();drawVoz();return}
   try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());recOn=true;say('Pronto. Cada frase falada agora fica guardada só para você.')}
   catch{say('Se você acabou de permitir, a página recarrega e já grava. Senão, a gravação não está disponível aqui.')}drawCard();drawVoz()};
-function drawVoz(){$('enrec2').hidden=recOn||!dic||micBad||!uid;$('aloud').hidden=!dic;$('rno').hidden=!!dic;$('voz').textContent=!dic?'Aqui não dá para ouvir você falar. Abra este app no Chrome do computador para usar o microfone. A revisão e o áudio funcionam normalmente.':recOn?'Sua voz fica guardada: a primeira gravação e as quatro mais recentes de cada frase.':micBad?'A gravação não está disponível neste navegador, mas a correção das palavras funciona.':''}
+function drawVoz(){$('offrec').hidden=!recOn||!dic;$('enrec2').hidden=recOn||!dic||micBad||!uid;$('aloud').hidden=!dic;$('rno').hidden=!!dic;$('voz').textContent=!dic?'Aqui não dá para ouvir você falar. Abra este app no Chrome do computador para usar o microfone. A revisão e o áudio funcionam normalmente.':recOn?'Sua voz fica guardada: a primeira gravação e as quatro mais recentes de cada frase.':micBad?'A gravação não está disponível neste navegador, mas a correção das palavras funciona.':''}
+$('offrec').onclick=()=>{recOn=false;keep('recOn','0');say('Gravação desligada. A correção continua.');drawCard();drawVoz()};
 $('ask').onclick=async()=>{
   const c=card(),id=c.id,ctl=$('ask');ctl.disabled=true;$('why').hidden=false;$('why').textContent='Pensando…';
   try{const r=await sample('Você é professor de inglês. '+who()+' Frase certa: '+JSON.stringify(c.en)+'. O reconhecimento de voz ouviu: '+JSON.stringify(heard)+'. Em português, em até 70 palavras e sem markdown: explique o erro mais importante, dê uma dica prática de pronúncia ou gramática e um trecho curto para ele repetir. Se a diferença puder ser só falha do reconhecimento, diga isso.',{onText:({text})=>{if(cur===id)$('why').textContent=text}});if(cur===id)$('why').textContent=r.text}
@@ -323,54 +328,125 @@ $('ask').onclick=async()=>{
 const text=()=>texts.find(t=>t.id===tid);
 function drawLer(){const t=text();$('lib').hidden=!!t;$('reader').hidden=!t;if(t)return;$('tgen').hidden=!sample;
   $('tlist').innerHTML=LV.map(L=>{const l=texts.filter(x=>(x.level||'B1')===L).sort((a,b)=>(b.created||0)-(a.created||0));return l.length?[L,l]:null}).filter(Boolean).sort((a,b)=>(b[0]===lvl())-(a[0]===lvl())).map(([L,l])=>`<h3>${L}, ${LN[L].toLowerCase()}${L===lvl()&&S.level?' · seu nível':''}</h3><div class="grid">${l.map(x=>`<div class="box"><b>${esc(x.title)}</b><span class="mut small">${words(x.body).length} palavras${x.read?' · lido':''}</span><div class="row"><button data-t="${esc(x.id)}"${x.read?'':' class="main"'}>${x.read?'Ler de novo':'Ler'}</button></div></div>`).join('')}</div>`).join('')||'<p>Nenhum texto ainda.</p>'}
-function openText(id){tid=id;word='';const t=text();drawLer();if(!t)return;$('tword').hidden=true;$('tt').textContent=t.title;$('tm').textContent=(t.level||'B1')+' · '+words(t.body).length+' palavras';
-  drawBody(t);
-  const qs=Array.isArray(t.questions)?t.questions:[];$('quiz').innerHTML=qs.length?'<h3>Você entendeu?</h3>'+qs.map((q,i)=>`<fieldset class="q"><b>${esc(q.q)}</b>${(q.options||[]).map((o,j)=>`<button data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</fieldset>`).join(''):'';scrollTo(0,0)}
+function openText(id){tid=id;marks.clear();const t=text();drawLer();if(!t)return;$('tt').textContent=t.title;$('tm').textContent=(t.level||'B1')+' · '+words(t.body).length+' palavras';
+  drawBody(t);gloss(t).catch(()=>{});
+  scrollTo(0,0)}
 $('tlist').onclick=e=>{const b=e.target.closest('button');if(b)openText(b.dataset.t)};$('back').onclick=()=>{hush();tid='';drawLer()};
-$('quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=+text().questions[b.dataset.q].answer;b.parentElement.querySelectorAll('button').forEach((x,i)=>{x.disabled=true;if(i===a)x.classList.add('yes');else if(x===b)x.classList.add('no')});b.parentElement.dataset.ok=+(+b.dataset.o===a)};
-$('read').onclick=()=>{const id=tid,at=Date.now();hush();save(()=>db.doc('texts/'+id).update({read:at}));const f=[...document.querySelectorAll('#quiz .q')],r=f.filter(x=>x.dataset.ok==='1').length;say(f.some(x=>x.dataset.ok)?'Leitura registrada. Você acertou '+r+' de '+f.length+'.':'Leitura registrada.');tid='';drawLer();scrollTo(0,0)};
+$('read').onclick=()=>{const id=tid,at=Date.now();hush();save(()=>db.doc('texts/'+id).update({read:at}));say('Leitura registrada.');tid='';drawLer();scrollTo(0,0)};
 $('tgen').onsubmit=async e=>{e.preventDefault();if(working||!sample)return;const b=$('tbtn');working=true;b.disabled=true;b.textContent='Escrevendo…';const L=lvl(),n={A1:60,A2:90,B1:140,B2:200,C1:260,C2:300}[L],topic=$('ttopic').value.trim();
   try{const known=cards.filter(c=>c.reps).slice(-25).map(c=>c.en);
-    const v=await sample.json('Escreva um texto original de leitura em inglês, nível '+L+', com cerca de '+n+' palavras, parágrafos separados por \\n\\n. '+(topic?'Tema: '+JSON.stringify(topic)+'.':'Escolha um tema interessante ligado ao objetivo do aluno, diferente destes: '+JSON.stringify(texts.map(t=>t.title))+'.')+' '+who()+' Cerca de 95% das palavras devem ser do nível dele ou mais fáceis, com algumas novas que dê para entender pelo contexto. Quando couber, reaproveite palavras destas frases que ele estuda: '+JSON.stringify(known)+'. Responda só com JSON {"title":"...","body":"...","questions":[3 objetos {"q":"pergunta'+(L[0]==='A'?' em português':' em inglês')+'","options":["","",""],"answer":índice da certa, de 0 a 2}]}',{cache:false,modelTier:'default'});
-    if(!v?.title||!v?.body)throw{};const qs=(Array.isArray(v.questions)?v.questions:[]).filter(q=>q&&q.q&&Array.isArray(q.options)&&q.options[+q.answer]!==undefined).slice(0,4).map(q=>({q:String(q.q),options:q.options.map(String),answer:+q.answer}));
-    const id='t'+Date.now(),doc={title:String(v.title).slice(0,120),body:String(v.body).slice(0,9000),level:L,questions:qs,created:Date.now()};await db.doc('texts/'+id).set(doc);if(!texts.some(t=>t.id===id))texts.push({id,...doc});$('ttopic').value='';if(view==='ler')openText(id)}
+    const v=await sample.json('Escreva um texto original de leitura em inglês, nível '+L+', com cerca de '+n+' palavras, parágrafos separados por \\n\\n. '+(topic?'Tema: '+JSON.stringify(topic)+'.':'Escolha um tema interessante ligado ao objetivo do aluno, diferente destes: '+JSON.stringify(texts.map(t=>t.title))+'.')+' '+who()+' Cerca de 95% das palavras devem ser do nível dele ou mais fáceis, com algumas novas que dê para entender pelo contexto. Quando couber, reaproveite palavras destas frases que ele estuda: '+JSON.stringify(known)+'. Responda só com JSON {"title":"...","body":"..."}',{cache:false,modelTier:'default'});
+    if(!v?.title||!v?.body)throw{};
+    const id='t'+Date.now(),doc={title:String(v.title).slice(0,120),body:String(v.body).slice(0,9000),level:L,created:Date.now()};await db.doc('texts/'+id).set(doc);if(!texts.some(t=>t.id===id))texts.push({id,...doc});$('ttopic').value='';if(view==='ler')openText(id)}
   catch(e){say(aiErr(e))}finally{working=false;b.disabled=false;b.textContent='Criar texto no meu nível'}};
-const readAll=async r=>{if(busy)return;const ps=text().body.split(/\n+/).filter(Boolean);
-  if(tts){try{await tts.speak(ps.map(p=>({text:p,language:'en',rate:r})));return}catch(e){if(!['not_granted','unavailable'].includes(e.code))return}}
-  if(self.speechSynthesis){speechSynthesis.cancel();for(const p of ps){const u=new SpeechSynthesisUtterance(p);u.lang='en-US';u.rate=r;speechSynthesis.speak(u)}}else say('Este navegador não tem voz em inglês.')};
+// frases do texto, para a voz ler uma por vez e o círculo não se perder
+function lines(body){const out=[];let from=0;const push=to=>{const raw=body.slice(from,to),t=raw.trim();if(t)out.push({at:from+raw.indexOf(t),text:t.slice(0,1900)});from=to};
+  for(const m of body.matchAll(/\n+|(?<!\b(?:Mr|Mrs|Ms|Dr|St)\.)(?<=[.!?]["”’']?)\s+(?=["“‘']?\p{Lu})/gu))push(m.index+m[0].length);push(body.length);
+  if(out.length<=95)return out;return body.split(/(?<=\n)/).reduce((l,p)=>{const a=l.pos;l.pos+=p.length;if(p.trim())l.push({at:a+p.indexOf(p.trim()),text:p.trim().slice(0,1900)});return l},Object.assign([],{pos:0})).slice(0,95)}
+function circle(n){const old=document.querySelector('#text .now'),b=n<0?null:$('text').children[n];if(old===b)return;old?.classList.remove('now');if(!b)return;b.classList.add('now');
+  const y=b.getBoundingClientRect();if(y.top<90||y.bottom>innerHeight-210)scrollBy({top:y.top-innerHeight*.35,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+// palavra que está na posição c do texto
+const tokAt=c=>{let n=-1;for(let i=0;i<toks.length&&toks[i].i<=c;i++)n=i;return n};
+async function readAll(r){
+  if(busy)return;hush();const me=reading=Date.now()+Math.random(),L=lines(text().body),on=()=>reading===me,word=(l,c)=>{if(on()&&L[l])circle(Math.max(tokAt(L[l].at),tokAt(L[l].at+c)))};
+  const off=[];let per=62/r,last=0;
+  if(tts){
+    if(tts.onWord)off.push(tts.onWord(e=>word(e.line,e.start)));
+    else if(tts.onPosition){ // a voz do Claude não diz a palavra: estima pelo tempo e se acerta a cada frase
+      const size=t=>[...t].reduce((n,c)=>n+(/[,;:.!?]/.test(c)?5:1),0);
+      off.push(tts.onPosition(({ms,line,id})=>{const l=id===undefined?line:+id,t=L[l]?.text;if(!on()||!t)return;
+        if(ms===0&&l>0&&last>400){const p=last/size(L[l-1].text);per=per*.4+Math.min(p,200)*.6}last=ms;
+        let c=0,w=ms/per;while(c<t.length-1&&(w-=/[,;:.!?]/.test(t[c])?5:1)>0)c++;word(l,c)}))}
+    try{await tts.speak(L.map((x,i)=>({text:x.text,language:'en',rate:r,id:String(i)})))}
+    catch(e){if(on())say(e.code==='not_granted'?'A leitura em voz alta está desligada para este app. Libere em Permissões.':e.code==='rate_limited'?'Muitos áudios seguidos. Espere um pouco.':e.code==='stopped'||e.code==='busy'?'':self.claude?.local?.app?'O celular não tem voz em inglês instalada.':'Não consegui ler agora. Tente de novo.')}
+    off.forEach(f=>f?.());if(on()){reading=0;circle(-1)}return}
+  if(!self.speechSynthesis)return say('Este navegador não tem voz em inglês.');
+  L.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x.text);u.lang='en-US';u.rate=r;u.onstart=()=>word(i,0);u.onboundary=e=>{if(e.name!=='sentence')word(i,e.charIndex)};if(i===L.length-1)u.onend=()=>{if(on()){reading=0;circle(-1)}};speechSynthesis.speak(u)});
+}
 $('tplay').onclick=()=>readAll(1);$('tslow').onclick=()=>readAll(.75);$('tstop').onclick=hush;
-$('text').onclick=e=>{const b=e.target.closest('b');if(!b||busy)return;$('text').querySelector('.on')?.classList.remove('on');b.classList.add('on');word=b.textContent;speak(word,.85);$('tword').hidden=!sample;$('tword').textContent='Criar cartão de “'+word+'”'};
-$('tword').onclick=async()=>{const w=word;if(await newCards($('tword'),'Crie 1 cartão para a palavra '+JSON.stringify(w)+' no sentido usado neste trecho: '+JSON.stringify(text().body.split(/\n+/).find(p=>p.includes(w))||'')+' A frase deve ser curta e usar a palavra.',1,'leitura'))say('Cartão de “'+w+'” criado.')};
+
+/* tradução na hora */
+const DICT={"is":"é, está","from":"de","brazil":"Brasil","she":"ela","thirty":"trinta","years":"anos","old":"velho, de idade","today":"hoje","her":"dela","first":"primeiro","day":"dia","at":"em, no","a":"um, uma","new":"novo","job":"emprego, trabalho","the":"o, a, os, as","office":"escritório","big":"grande","there":"lá; there is = há","are":"são, estão","ten":"dez","desks":"mesas de trabalho","and":"e","one":"um, uma","small":"pequeno","kitchen":"cozinha","desk":"mesa de trabalho","near":"perto de","window":"janela","hello":"olá","i'm":"eu sou, eu estou","says":"diz","man":"homem","do":"auxiliar de pergunta; fazer","you":"você","want":"querer","some":"um pouco de, alguns","coffee":"café","yes":"sim","please":"por favor","happy":"feliz","nice":"simpático, legal","good":"bom","yesterday":"ontem","was":"era, estava, foi","busy":"corrido, ocupado","for":"para, por","he":"ele","works":"trabalha","in":"em, dentro de","it":"ele, ela, isso (coisas)","support":"suporte","hospital":"hospital","nine":"nove","o'clock":"em ponto (horas)","nurse":"enfermeira","called":"ligou, chamou","him":"ele, para ele","printer":"impressora","isn't":"não é, não está","working":"funcionando, trabalhando","said":"disse","i":"eu","need":"preciso","these":"estes, estas","papers":"papéis","now":"agora","walked":"andou, foi a pé","to":"para, a","third":"terceiro","floor":"andar; chão","checked":"verificou","paper":"papel","ink":"tinta","but":"mas","everything":"tudo","fine":"bem, em ordem","then":"então, depois","looked":"olhou","behind":"atrás de","cable":"cabo","on":"em, sobre; ligado","connected":"conectou","started":"começou","again":"de novo","laughed":"riu","that":"aquilo; que","easier":"mais fácil","than":"do que","thought":"pensei, pensou","smiled":"sorriu","sometimes":"às vezes","smallest":"menores","problems":"problemas","look":"parecem; olhar","biggest":"maiores","had":"tinha","worked":"trabalhado, trabalhou","eight":"oito","never":"nunca","done":"feito","an":"um, uma","interview":"entrevista","english":"inglês","when":"quando","company":"empresa","ireland":"Irlanda","invited":"convidou","video":"vídeo","call":"chamada, ligação","almost":"quase","no":"não, nenhum","instead":"em vez disso","decided":"decidiu","prepare":"preparar-se","wrote":"escreveu","down":"para baixo; fora do ar; wrote down = anotou","five":"cinco","stories":"histórias","about":"sobre","solved":"resolvido, resolveu","practised":"praticou","them":"eles, elas, os, as","aloud":"em voz alta","every":"todo, cada","evening":"noite, fim de tarde","didn't":"não (passado)","try":"tentar","memorise":"decorar, memorizar","word":"palavra","only":"só, apenas","wanted":"queria","feel":"sentir-se","comfortable":"à vontade, confortável","with":"com","main":"principal","ideas":"ideias","of":"de","his":"dele","hands":"mãos","were":"eram, estavam","shaking":"tremendo","question":"pergunta; questionar","simple":"simples","tell":"contar, dizer","me":"me, mim","yourself":"você mesmo","took":"pegou, levou; took a breath = respirou fundo","breath":"respiração, fôlego","slowly":"devagar","after":"depois de","few":"poucos; a few = alguns","minutes":"minutos","forgot":"esqueceu","speaking":"falando","another":"outro","language":"idioma, língua","manager":"gerente","asked":"perguntou, pediu","something":"alguma coisa","understand":"entender","pretend":"fingir","sorry":"desculpe","could":"poderia, conseguia","say":"dizer","different":"diferente","way":"jeito, maneira","explained":"explicou","two":"dois","days":"dias","later":"depois, mais tarde","received":"recebeu","email":"e-mail","liked":"gostou de","experience":"experiência","what":"o que","impressed":"impressionou","most":"mais, a maioria","honesty":"honestidade","alert":"alerta","came":"veio, chegou","3":"três","12":"doze","morning":"manhã","half":"metade, meio","asleep":"dormindo; half asleep = meio dormindo","opened":"abriu","laptop":"notebook","saw":"viu","servers":"servidores","stopped":"parou, parado","responding":"respondendo","if":"se","system":"sistema","stayed":"ficasse, ficou","until":"até","terminal":"terminal","dozens":"dezenas","trucks":"caminhões","would":"iria (condicional: -ria)","be":"ser, estar","stuck":"preso, parado","gate":"portão","instinct":"instinto","restart":"reiniciar","however":"porém, no entanto","learned":"aprendeu, aprendido","hard":"difícil; the hard way = na marra","acting":"agir","quickly":"rapidamente","same":"mesmo, igual","as":"como; as... as = tão... quanto","well":"bem","before":"antes de","touching":"tocar, mexer em","anything":"qualquer coisa, nada","logs":"registros do sistema","disk":"disco","full":"cheio","been":"sido, estado","filling":"enchendo","up":"para cima; no ar","weeks":"semanas","without":"sem","anyone":"ninguém, alguém","noticing":"perceber","freed":"liberou","space":"espaço","brought":"trouxe; brought back up = recolocou no ar","service":"serviço","back":"de volta","watched":"observou","carefully":"com cuidado","twenty":"vinte","by":"por, por volta de","four":"quatro","running":"rodando, funcionando","smoothly":"sem problemas","have":"ter; auxiliar","gone":"ido","bed":"cama","mentioned":"mencionado","nobody":"ninguém","short":"curto","report":"relatório","happened":"aconteceu, acontecido","how":"como","fixed":"consertado, corrigido","should":"deveria","prevent":"evitar","happening":"acontecer, acontecendo","suggested":"sugeriu","setting":"configurar; setting up = criar, montar","warning":"aviso, alerta","go":"ir; go off = disparar","off":"desligado; go off = disparar","long":"muito tempo; longo","ran":"correu; ran out = acabou","out":"fora; ran out = acabou","next":"próximo","meeting":"reunião","pointed":"apontou; pointed out = destacou","repair":"conserto","taken":"levado, demorado","less":"menos","hour":"hora","save":"poupar, economizar; salvar","many":"muitos","more":"mais","remembers":"lembra-se de","incidents":"incidentes","happen":"acontecer","precisely":"exatamente","why":"por que","they":"eles, elas","matter":"importam","millions":"milhões","people":"pessoas","unlock":"desbloqueiam","their":"deles, seus","phones":"celulares","send":"enviam","messages":"mensagens","pay":"pagam","bills":"contas","acknowledging":"reconhecer","extraordinary":"extraordinário","infrastructure":"infraestrutura","makes":"torna, faz","all":"tudo, todos","possible":"possível","beneath":"por baixo de","this":"isto, este","apparent":"aparente","simplicity":"simplicidade","lies":"encontra-se, está","intricate":"complexo, intrincado","network":"rede","cables":"cabos","protocols":"protocolos","meticulously":"minuciosamente","maintained":"mantido","professionals":"profissionais","whose":"cujo, cujos","work":"trabalho","rarely":"raramente","noticed":"percebido","fails":"falha","reliability":"confiabilidade","not":"não","accidental":"por acaso","emerges":"surge","thorough":"minucioso","planning":"planejamento","rigorous":"rigoroso","testing":"testes","unwavering":"inabalável","commitment":"compromisso","anticipating":"antecipar, prever","unforeseeable":"imprevisível","seasoned":"experiente","engineer":"engenheiro","knows":"sabe","sophisticated":"sofisticado","inherently":"por natureza","vulnerable":"vulnerável","hardware":"hardware, equipamentos","deteriorates":"se desgasta","software":"software, programas","becomes":"torna-se","obsolete":"obsoleto","human":"humano","beings":"seres","inevitably":"inevitavelmente","make":"fazem, cometem","mistakes":"erros","consequently":"por isso, consequentemente","resilience":"resiliência","depends":"depende","preventing":"evitar","failure":"falha","recovering":"recuperar-se","swiftly":"rapidamente","occurs":"ocorre","artificial":"artificial","intelligence":"inteligência","has":"tem; auxiliar","introduced":"introduziu, trouxe","unprecedented":"sem precedentes","dimension":"dimensão","landscape":"cenário","autonomous":"autônomo","agents":"agentes","can":"pode, consegue","interpret":"interpretar","ambiguous":"ambíguo","requests":"pedidos","orchestrate":"coordenar","complex":"complexo","workflows":"fluxos de trabalho","identify":"identificar","anomalies":"anomalias","otherwise":"de outra forma","remain":"permanecer","undetected":"sem ser percebido","nevertheless":"mesmo assim","enthusiasm":"entusiasmo","tempered":"moderado, equilibrado","skepticism":"ceticismo","algorithm":"algoritmo","may":"pode, talvez","remarkably":"notavelmente","persuasive":"convincente","simultaneously":"ao mesmo tempo","wrong":"errado","which":"o que, qual","judgment":"julgamento, critério","remains":"continua sendo","indispensable":"indispensável","perhaps":"talvez","valuable":"valioso","skill":"habilidade","therefore":"portanto","technical":"técnico","expertise":"conhecimento especializado","alone":"sozinho, por si só","intellectual":"intelectual","curiosity":"curiosidade","willingness":"disposição, vontade","assumptions":"suposições","embrace":"aceitar, abraçar","uncertainty":"incerteza","learn":"aprender","continuously":"continuamente","technologies":"tecnologias","will":"futuro: vai, vão","flourish":"florescer","vanish":"desaparecer","yet":"mas, ainda assim","those":"aqueles","who":"quem, que","cultivate":"cultivam","adaptability":"capacidade de adaptação","thrive":"prosperar","regardless":"independentemente","circumstances":"circunstâncias","learning":"aprender, aprendizado","demands":"exige","perseverance":"perseverança","unfamiliar":"desconhecido","sounds":"sons","awkward":"estranho, desajeitado","even":"até, mesmo","straightforward":"simples, direto","sentences":"frases","seem":"parecem","overwhelming":"esmagador, coisa demais","gradually":"aos poucos","hesitation":"hesitação","gives":"dá; gives way to = dá lugar a","confidence":"confiança","once":"antes, uma vez","appeared":"parecia","insurmountable":"insuperável","second":"segundo","nature":"natureza","fast":"rápido","learner":"pessoa que aprende","team":"equipe","server":"servidor","black":"preto","problem":"problema","very":"muito","slow":"lento","everybody":"todo mundo","nervous":"nervoso","under":"sob","pressure":"pressão","checks":"verifica","finds":"encontra","changes":"troca; muda"};
+let tipN=-1;const glossing={},READY=new Set(['a1-first-day','a2-broken-printer','b1-job-interview','b2-night-shift','invisible-architecture']); // o dicionário já cobre estes
+const wkey=w=>w.toLowerCase().replace(/’/g,"'"),aiOn=()=>sample&&(!self.claude?.local||self.claude.local.hasKey());
+// do texto, se a IA já traduziu nele; senão, do dicionário que vem no app
+const trans=(t,x)=>x.w==='IT'?'TI':t.gloss?.[wkey(x.w)]||DICT[wkey(x.w)]||'';
+function gloss(t){ // traduz de uma vez as palavras que faltam no texto e guarda
+  if(!aiOn())return Promise.resolve();
+  const need=[...new Set(tokens(t.body).filter(x=>!x.name&&/\p{L}/u.test(x.w)&&(READY.has(t.id)?!trans(t,x):!(wkey(x.w)in(t.gloss||{})))).map(x=>wkey(x.w)))].slice(0,400);if(!need.length)return Promise.resolve();
+  return glossing[t.id]??=(async()=>{try{
+    const v=await sample.json('Texto em inglês: '+JSON.stringify(t.body)+'\nTraduza para o português do Brasil cada item desta lista, com o sentido que tem no texto, em até 4 palavras. Se fizer parte de uma expressão, dê o sentido da expressão. Responda só com um objeto JSON {"palavra":"tradução"}, com as chaves exatamente como na lista: '+JSON.stringify(need));
+    const g={...t.gloss};for(const k of need)g[k]=typeof v?.[k]==='string'?v[k].trim().slice(0,80):''; // vazio: não pergunta de novo
+    if(!Object.values(g).some(Boolean))throw{code:'invalid_json'};
+    const c=texts.find(x=>x.id===t.id);if(c)c.gloss=g;t.gloss=g;save(()=>db.doc('texts/'+t.id).update({gloss:g}))}
+    finally{delete glossing[t.id]}})()}
+function tip(s){const b=$('text').children[tipN];$('tip').hidden=!s||!b;if(!s||!b)return;$('tip').textContent=s;const box=$('tbody').getBoundingClientRect(),w=b.getBoundingClientRect(),p=$('tip');
+  p.style.left=Math.max(8,Math.min(w.left-box.left+w.width/2-p.offsetWidth/2,box.width-p.offsetWidth-12))+'px';p.style.top=w.top-box.top-p.offsetHeight-6+'px'}
+async function translate(n){const t=text(),x=toks[n];tipN=n;let s=trans(t,x);
+  if(s)return tip(x.w+' = '+s);
+  if(x.name)return tip(x.w+': nome próprio');
+  if(!aiOn())return tip('Conecte uma IA em Ajustes para traduzir');
+  tip('Traduzindo…');try{await gloss(t);s=trans(text()||t,x)}catch(e){if(tipN===n){tip('');say(aiErr(e))}return}
+  drawMarks();if(tipN===n&&tid===t.id)tip(s?x.w+' = '+s:'Sem tradução para “'+x.w+'”')}
+
+/* palavras marcadas */
+function drawMarks(){const w=picked();$('text').querySelectorAll('b').forEach((b,i)=>b.classList.toggle('mk',marks.has(i)));$('rmiss').querySelectorAll('button').forEach(b=>{const n=+b.dataset.n,on=marks.has(n);b.classList.toggle('mk',on);b.querySelector('i').textContent=on&&toks[n]&&text()&&trans(text(),toks[n])?' = '+trans(text(),toks[n]):''});
+  $('tadd').hidden=!w.length||busy;if(!working)$('tadd').textContent=w.length===1?'Adicionar “'+w[0].w+'”':'Adicionar '+w.length+' palavras'}
+// a mesma palavra marcada duas vezes vira um cartão só
+const picked=()=>[...new Map([...marks].sort((a,b)=>a-b).filter(n=>toks[n]).map(n=>[toks[n].w.toLowerCase(),toks[n]])).values()];
+function mark(n,quiet){if(marks.has(n)){marks.delete(n);if(tipN===n)tip('')}else{marks.add(n);if(!quiet)speak(toks[n].w,.85);translate(n)}drawMarks()}
+document.addEventListener('click',e=>{if(!e.target.closest('#text b,#rmiss button'))tip('')});addEventListener('resize',()=>tip(''));
+$('text').onclick=e=>{const b=e.target.closest('b');if(b)mark(+b.dataset.n,busy||reading)};
+$('tadd').onclick=async()=>{
+  const w=picked(),body=text().body,L=lines(body),ctx=t=>L.findLast(x=>x.at<=t.i)||L[0];if(!w.length)return;if(w.length>15)return say('Escolha até 15 palavras por vez.');
+  let n=0;
+  if(aiOn())n=await newCards($('tadd'),'O aluno leu um texto e marcou palavras que não entendeu. Crie '+w.length+' cartões, exatamente um para cada, com o sentido que a palavra tem na frase do texto: '+JSON.stringify(w.map(t=>({palavra:t.w,frase:ctx(t).text.slice(0,300)})))+'. Cada frase do cartão é curta, nova e usa a palavra. A dica começa com a tradução da palavra.',w.length,'leitura');
+  else{ // sem IA: a própria frase do texto, com a palavra escondida
+    const l=w.map(t=>{const x=ctx(t),p=t.i-x.at;return{en:x.text.slice(0,300),pt:'Complete: '+x.text.slice(0,p)+'____'+(trans(text(),t)?' ('+trans(text(),t).split(';')[0]+')':'')+x.text.slice(p+t.w.length),note:'A palavra é “'+t.w+'”'+(trans(text(),t)?', que aqui quer dizer: '+trans(text(),t):'')+'.'}}).filter(c=>!cards.some(k=>k.en===c.en&&k.note===c.note));
+    try{await addCards(l,'leitura');n=l.length||w.length}catch{say('Não consegui salvar. Tente de novo.')}}
+  if(n){marks.clear();say((n===1?'1 cartão entrou':n+' cartões entraram')+' em Palavras dos textos.'+(aiOn()||w.every(t=>trans(text(),t))?'':' Conecte uma IA em Ajustes para ter a tradução.'))}drawMarks()};
 
 /* leitura em voz alta */
+const okReads=()=>{for(const id in reads){const t=texts.find(x=>x.id===id);if(t)reads[id]=reads[id].filter(r=>!r.heard||words(r.heard).length>=.5*(r.cover||0)/100*words(t.body).length)}};
 const WORD=/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
 let toks=[],rlast=null;
 // nomes próprios não contam contra a nota: o reconhecimento escreve cada um de um jeito
 function tokens(body){const l=[...body.matchAll(WORD)].map(m=>({w:m[0],i:m.index,k:words(m[0]).length})),low=new Set(l.filter(t=>/^\p{Ll}/u.test(t.w)).map(t=>t.w.toLowerCase()));
   const names=new Set(l.filter(t=>/^\p{Lu}\p{Ll}/u.test(t.w)&&!low.has(t.w.toLowerCase())&&/[\p{L},] $/u.test(body.slice(0,t.i))).map(t=>t.w));return l.map(t=>({...t,name:names.has(t.w)}))}
-function drawBody(t){toks=tokens(t.body);let o='',p=0;toks.forEach((x,n)=>{o+=esc(t.body.slice(p,x.i))+`<b data-n="${n}">${esc(x.w)}</b>`;p=x.i+x.w.length});$('text').innerHTML=o+esc(t.body.slice(p));$('rres').hidden=true;$('rst').textContent='';rlast=null}
+function drawBody(t){toks=tokens(t.body);let o='',p=0;toks.forEach((x,n)=>{o+=esc(t.body.slice(p,x.i))+`<b data-n="${n}">${esc(x.w)}</b>`;p=x.i+x.w.length});$('text').innerHTML=o+esc(t.body.slice(p));$('rres').hidden=true;$('rst').textContent='';rlast=null;$('rmiss').innerHTML='';tipN=-1;tip('');drawMarks()}
+// onde a pessoa está: o último acerto que tem outro por perto, para um engano não pular o círculo
+const place=j=>{for(let i=j.end-1;i>=0;i--)if(j.ok[i]&&(i<6||j.ok.slice(i-4,i).includes(true)))return Math.min(i+1,j.ok.length-1);return 0};
 function judge(l,said){
   const c=compare(l.map(t=>t.w).join(' '),said),b=words(said),a=l.flatMap(t=>words(t.w));let n=0;
   const ok=l.map(t=>{const v=!c.ok.slice(n,n+t.k).includes(false);n+=t.k;return v}),end=ok.lastIndexOf(true)+1;
-  const near=[];let j=0,g=0;for(let i=0;i<a.length;i++)if(c.ok[i]){const s=b.indexOf(a[i],j);const x=b.slice(j,s).join(' ');for(let q=g;q<i;q++)near[q]=x;j=s+1;g=i+1}
-  n=0;const miss=[];l.forEach((t,i)=>{if(i<end&&!ok[i]&&!t.name)miss.push({n:i,w:t.w,got:(near[n]||'').split(' ').slice(0,4).join(' ')});n+=t.k});
+  const near=[],used=new Set();let j=0,g=0;for(let i=0;i<a.length;i++)if(c.ok[i]){const s=b.indexOf(a[i],j);used.add(s);const x=b.slice(j,s).join(' ');for(let q=g;q<i;q++)near[q]=x;j=s+1;g=i+1}
+  // palavra repetida depois do erro: a pessoa se corrigiu
+  const extra=b.filter((w,i)=>!used.has(i)),fixed=new Set();n=0;const miss=[];
+  l.forEach((t,i)=>{if(i<end&&!ok[i]&&!t.name){const w=words(t.w),k=t.w.length>3&&w.length===1?extra.indexOf(w[0]):-1;
+    if(k>=0){extra.splice(k,1);ok[i]=true;fixed.add(i)}else miss.push({n:i,w:t.w,got:(near[n]||'').split(' ').slice(0,4).join(' ')})}n+=t.k});
   const base=l.slice(0,end).filter((t,i)=>ok[i]||!t.name).length;
-  return{ok,end,miss,score:base?Math.round(100*(base-miss.length)/base):0,cover:Math.round(100*end/l.length)}}
-const paint=(j,fim)=>$('text').querySelectorAll('b').forEach((b,i)=>{b.classList.toggle('hit',!fim&&j.ok[i]);b.classList.remove('on');b.classList.toggle('miss',!!fim&&j.miss.some(m=>m.n===i))});
-$('aloud').onclick=()=>{const t=text();if(!t)return;const l=toks;let at=0;
-  if(!busy){$('rres').hidden=$('tword').hidden=true;paint({ok:[],miss:[]});$('rst').textContent='Comece quando o botão ficar vermelho.'}
-  listen({btn:$('aloud'),quiet:9000,rec:true,bits:16000,stop:'Terminei',live:x=>{if(tid!==t.id)return;at=Date.now();const j=judge(l,x);paint(j);$('rst').textContent=j.cover+'% lido'},done:function(x){finishRead(t,l,x,at-this.t0)}})};
+  return{ok,end,miss,fixed,score:base?Math.round(100*(base-miss.length)/base):0,cover:Math.round(100*end/l.length)}}
+// durante a leitura, só acusa o erro depois de dois acertos à frente, porque o reconhecimento ainda muda de ideia
+const wrongNow=j=>j.miss.filter(m=>m.n<place(j)&&j.ok.slice(m.n+1).filter(Boolean).length>1);
+const paint=(j,fim)=>{const bad=new Set((fim?j.miss:j.end?wrongNow(j):[]).map(m=>m.n));$('text').querySelectorAll('b').forEach((b,i)=>{b.classList.toggle('hit',!fim&&!!j.ok[i]);b.classList.toggle('miss',bad.has(i))})};
+$('aloud').onclick=()=>{const t=text();if(!t)return;const l=toks,told=new Set();let at=0;
+  if(!busy){$('rres').hidden=$('tadd').hidden=true;paint({ok:[],miss:[]});$('rst').textContent='Espere…'}
+  listen({btn:$('aloud'),quiet:9000,rec:true,bits:16000,stop:'Terminei',ready:()=>{circle(0);$('rst').textContent='Pode ler'},live:x=>{if(tid!==t.id)return;at=Date.now();const j=judge(l,x);paint(j);circle(place(j));const bad=wrongNow(j),novo=bad.findLast(m=>!told.has(m.n));
+    if(novo){told.add(novo.n);tipN=novo.n;tip(novo.w+(novo.got?' · ouvi “'+novo.got+'”':' · não ouvi'))}
+    else if(told.has(tipN)&&j.fixed.has(tipN)){tip(toks[tipN].w+' · agora sim!');told.delete(tipN)}
+    $('rst').textContent=j.cover+'% lido'+(bad.length?', '+bad.length+(bad.length===1?' erro':' erros'):'')},done:function(x){circle(-1);tip('');drawMarks();finishRead(t,l,x,at-this.t0)}})};
 async function finishRead(t,l,said,ms){
   const clip=await stopRec();if(tid===t.id)$('rst').textContent='';
   if(words(said).length<3){if(tid===t.id){say('Não ouvi a leitura. Tente de novo, mais perto do microfone.');paint({ok:[],miss:[]})}return}
   const j=judge(l,said),wpm=ms>3000?Math.round(words(said).length/(ms/6e4)):0,r={at:Date.now(),score:j.score,cover:j.cover,wpm,miss:j.miss.slice(0,60).map(m=>m.w),heard:said.slice(0,3000)};
-  const full=j.cover>=60,old=reads[t.id]||[],list=[...old,r],kept=list.length>15?[list[0],...list.slice(-14)]:list;if(full){reads[t.id]=kept;save(()=>db.doc('readings/'+t.id).set({title:t.title,list:kept}))}
+  const nat=self.claude?.local?.app?self.claude.local:null,few=words(said).length<.5*j.end||nat?.voicedMs>6000&&words(said).length<nat.voicedMs/1000*.6,full=j.cover>=60&&!few,old=reads[t.id]||[],list=[...old,r],kept=list.length>15?[list[0],...list.slice(-14)]:list;if(full){reads[t.id]=kept;save(()=>db.doc('readings/'+t.id).set({title:t.title,list:kept}))}
   if(full&&clip&&uid)save(async()=>{const f=await loadRead(t.id,'first');if(!f)await saveRead(t.id,'first',clip);await saveRead(t.id,'last',clip)});
-  if(tid!==t.id)return;rlast={id:t.id,j,said,clip};paint(j,true);
+  if(j.cover>=90&&!few&&!t.read)save(()=>db.doc('texts/'+t.id).update({read:Date.now()}));
+  if(tid!==t.id)return;rlast={id:t.id,j,said,clip};paint(few?{ok:[],miss:[]}:j,true);
   const pv=full?old.at(-1):null;$('rnum').innerHTML=[[j.score+'%','das palavras entendidas'],...(wpm?[[wpm,'palavras por minuto']]:[]),...(j.cover<95?[[j.cover+'%','do texto lido']]:[])].map(([n,x])=>`<div><b>${n}</b>${x}</div>`).join('');
-  $('rmsg').textContent=(!full?'Leia até o fim para esta nota entrar na sua evolução. ':pv?j.score>pv.score?'Você subiu '+(j.score-pv.score)+(j.score-pv.score===1?' ponto':' pontos')+' desde a última vez. ':j.score<pv.score?'Da última vez foi '+pv.score+'%. ':'Mesma nota da última vez. ':'')+(j.miss.length?'Toque numa palavra para ouvir como se diz:':'Todas as palavras foram entendidas.');
-  $('rmiss').innerHTML=j.miss.slice(0,40).map(m=>`<button data-w="${esc(m.w)}"><b>${esc(m.w)}</b>${m.got?' · ouvi “'+esc(m.got)+'”':''}</button>`).join('');
-  $('rplay').hidden=!clip;$('rfirst').hidden=!(clip&&old.length);$('rask').hidden=$('rcards').hidden=!sample||!j.miss.length;$('rwhy').hidden=true;$('rres').hidden=false;$('rres').scrollIntoView({block:'center'});
+  $('rmsg').textContent=(few?'O reconhecimento perdeu boa parte da sua fala, então esta nota não vale e não entra na sua evolução. ':!full?'Leia até o fim para esta nota entrar na sua evolução. ':pv?j.score>pv.score?'Você subiu '+(j.score-pv.score)+(j.score-pv.score===1?' ponto':' pontos')+' desde a última vez. ':j.score<pv.score?'Da última vez foi '+pv.score+'%. ':'Mesma nota da última vez. ':'')+(few?(nat&&clip?'Gravar ao mesmo tempo pode atrapalhar neste celular: desligue a gravação em Revisar e leia de novo.':'Leia de novo num lugar silencioso, com o celular mais perto.'):j.miss.length?'Toque para ouvir e marcar para o baralho:':'Todas as palavras foram entendidas.');
+  $('rhow').hidden=!nat?.how;$('rhow').textContent=nat?.how?'Detalhes da escuta: '+nat.how+', ouviu '+words(said).length+' palavras.':'';$('rmiss').innerHTML=(few?[]:j.miss).slice(0,40).map(m=>`<button data-n="${m.n}"><b>${esc(m.w)}</b>${m.got?' · ouvi “'+esc(m.got)+'”':''}<i style="font-style:normal"></i></button>`).join('');
+  $('rplay').hidden=!clip;$('rfirst').hidden=!(clip&&old.length);$('rcards').hidden=few||!j.miss.length;$('rask').hidden=few||!sample||!j.miss.length;drawMarks();$('rwhy').hidden=true;$('rres').hidden=false;$('rres').scrollIntoView({block:'center'});
 }
 // o áudio de um texto não cabe num documento só, então vai em partes
 const rp=(id,k,i)=>db.doc('data/users/'+uid+'/read-'+id+'-'+k+'-'+i);
@@ -378,10 +454,10 @@ async function saveRead(id,k,c){const n=Math.ceil(c.b64.length/2e5);if(n>(self.c
 async function loadRead(id,k){if(!uid)return null;const a=await rp(id,k,0).get();if(!a.exists)return null;const h=a.data();let s=h.b64;for(let i=1;i<h.n;i++){const d=await rp(id,k,i).get();if(!d.exists)return null;s+=d.data().b64}return{mime:h.mime,b64:s}}
 const hear=async(id,k,b)=>{if(b._on)return stopClip();try{const c=await loadRead(id,k);c?playClip(c,b):say('Essa leitura foi feita sem gravação ligada.')}catch{say('Não consegui abrir a gravação.')}};
 $('rplay').onclick=()=>$('rplay')._on?stopClip():playClip(rlast.clip,$('rplay'));$('rfirst').onclick=()=>hear(rlast.id,'first',$('rfirst'));
-$('rmiss').onclick=e=>{const b=e.target.closest('button');if(b)speak(b.dataset.w,.8)};
+$('rmiss').onclick=e=>{const b=e.target.closest('button');if(b)mark(+b.dataset.n)};
 $('rask').onclick=async()=>{const x=rlast,b=$('rask');b.disabled=true;$('rwhy').hidden=false;$('rwhy').textContent='Pensando…';const put=t=>{if(rlast===x)$('rwhy').textContent=t};
   try{put((await sample('Você é professor de inglês. '+who()+' Ele leu um texto em voz alta. Palavras que o reconhecimento de voz não entendeu e o que ouviu no lugar: '+JSON.stringify(x.j.miss.slice(0,30).map(m=>[m.w,m.got]))+'. Em português, até 110 palavras, sem markdown: diga quais sons se repetem nesses erros, explique como fazer o som principal com uma comparação simples para brasileiros e dê uma frase curta para treinar. Avise se alguma diferença parece só falha do reconhecimento.',{onText:({text})=>put(text)})).text)}catch(e){put(aiErr(e))}b.disabled=false};
-$('rcards').onclick=async()=>{const l=[...new Set(rlast.j.miss.map(m=>m.w.toLowerCase()))].sort((a,b)=>b.length-a.length).slice(0,6),n=await newCards($('rcards'),'Crie '+l.length+' cartões, um para cada palavra que ele não pronunciou bem: '+JSON.stringify(l)+'. Cada frase é curta e usa a palavra. Na dica, explique a pronúncia com sons do português.',l.length,'leitura');if(n)say(n===1?'1 cartão entrou no baralho.':n+' cartões entraram no baralho.')};
+$('rcards').onclick=()=>{for(const m of rlast.j.miss.slice(0,15))marks.add(m.n);drawMarks()};
 function drawReads(){const l=Object.entries(reads).filter(([id,x])=>x.length&&texts.some(t=>t.id===id)).sort((a,b)=>b[1].at(-1).at-a[1].at(-1).at),row=(n,r)=>`<div class="bar"><span>${n}</span><i style="width:${Math.max(2,+r.score||0)}%"></i><span>${+r.score||0}%</span></div>`;
   $('evr').innerHTML=l.map(([id,x])=>`<div class="ev"><b>${esc(texts.find(t=>t.id===id).title)}</b>${row('Primeira',x[0])}${row('Última',x.at(-1))}<p class="mut small">${x.length===1?'1 leitura':x.length+' leituras'}${x.at(-1).wpm?', '+(+x.at(-1).wpm)+' palavras por minuto na última':''}</p><div class="row"><button data-r="${esc(id)}" data-k="first">Ouvir a primeira</button><button data-r="${esc(id)}" data-k="last">Ouvir a última</button></div></div>`).join('')||'<p>Leia um texto em voz alta em Ler e sua evolução aparece aqui.</p>'}
 $('evr').onclick=e=>{const b=e.target.closest('button');if(b)hear(b.dataset.r,b.dataset.k,b)};
@@ -481,7 +557,7 @@ async function sync(loud){
     for(const it of items){
       if(it.type==='cards'){const d=slug(it.deck);if(!decks[d])await db.doc('decks/'+d).set({name:String(it.deck).slice(0,60),level:lvl(),created:Date.now()});
         for(const[i,c]of it.cards.entries()){const ref=db.doc('cards/m-'+it.id+'-'+i);if((await ref.get()).exists)continue;await ref.set({en:String(c.en).slice(0,300),pt:String(c.pt).slice(0,300),note:String(c.note||'').slice(0,300),deck:d,created:Date.now()+i,reps:0});nc++}}
-      if(it.type==='text'){const ref=db.doc('texts/m-'+it.id);if(!(await ref.get()).exists){await ref.set({title:String(it.title).slice(0,120),level:LV.includes(it.level)?it.level:lvl(),body:String(it.body).slice(0,9000),questions:(it.questions||[]).map(q=>({q:String(q.q),options:q.options.map(String),answer:+q.answer})),created:Date.now()});nt++}}
+      if(it.type==='text'){const ref=db.doc('texts/m-'+it.id);if(!(await ref.get()).exists){await ref.set({title:String(it.title).slice(0,120),level:LV.includes(it.level)?it.level:lvl(),body:String(it.body).slice(0,9000),created:Date.now()});nt++}}
       await TE.received([it.id])}
     await TE.send(summary());
     const got=[nc&&(nc===1?'1 cartão':nc+' cartões'),nt&&(nt===1?'1 texto':nt+' textos')].filter(Boolean).join(' e ');
@@ -525,8 +601,8 @@ use('user').then(async u=>{uid=u?await u.id().catch(()=>null):null;drawVoz();dra
   const on=(c,f)=>db.collection(c).onSnapshot(s=>{f(s);if(!busy&&view!=='revisar')draw()},bad);
   on('days',s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());days=o});
   on('attempts',s=>s.docs.forEach(d=>tries[d.id]=d.data().list||[]));
-  on('readings',s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data().list||[]);reads=o});
-  on('texts',s=>texts=s.docs.map(d=>({id:d.id,...d.data()})));
+  on('readings',s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data().list||[]);reads=o;okReads()});
+  on('texts',s=>{texts=s.docs.map(d=>({id:d.id,...d.data()}));okReads()});
   on('decks',s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());decks=o});
   db.collection('cards').onSnapshot(s=>{if(s.metadata.fromCache&&s.empty)return;clearTimeout(slow);if($('msg').textContent.startsWith('Está demorando'))say('');
     cards=s.docs.map(d=>({id:d.id,...d.data()}));loaded=true;if(!busy)draw()},bad);
