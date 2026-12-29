@@ -43,11 +43,6 @@ const Card = z.object({
   pt: text(300).min(1).describe('Natural Brazilian Portuguese translation'),
   note: text(300).optional().describe('Short tip in Portuguese about the hard word, sound or grammar point')
 });
-const Question = z.object({
-  q: text(300).min(1).describe('Question about the text. In Portuguese for A1 and A2, in English from B1'),
-  options: z.array(text(200).min(1)).length(3),
-  answer: z.number().int().min(0).max(2).describe('Index of the right option, from 0')
-});
 
 async function body(request) {
   const raw = await request.text();
@@ -158,17 +153,16 @@ function teacher(store, id) {
 
   server.registerTool('add_text', {
     title: 'Add a reading text',
-    description: 'Adds an original reading text with comprehension questions. About 60 words for A1, 90 for A2, 140 for B1, 200 for B2, 260 or more for C1 and C2.',
+    description: 'Adds an original reading text at the learner\'s level. About 60 words for A1, 90 for A2, 140 for B1, 200 for B2, 260 or more for C1 and C2.',
     inputSchema: {
       title: text(120).min(1),
       level: z.enum(LEVELS),
-      body: text(9000).min(1).describe('The text in English, with paragraphs separated by a blank line'),
-      questions: z.array(Question).max(4).optional()
+      body: text(9000).min(1).describe('The text in English, with paragraphs separated by a blank line')
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false }
-  }, async ({ title, level, body, questions = [] }) => {
+  }, async ({ title, level, body }) => {
     if (await full()) return fail(FULL);
-    await store.addItem(id, randomUUID(), { type: 'text', title, level, body, questions });
+    await store.addItem(id, randomUUID(), { type: 'text', title, level, body });
     return say(`"${title}" added. It reaches the app the next time it is open.`);
   });
   return server;

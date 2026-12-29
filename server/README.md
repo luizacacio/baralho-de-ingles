@@ -6,7 +6,7 @@ Lets Claude, ChatGPT or any MCP client act as the teacher. In a conversation, it
 | --- | --- |
 | `get_progress` | Reads the level, goal, recent mistakes, hard cards and studied sentences |
 | `add_cards` | Adds up to 20 cards to a deck, skipping sentences the learner already has |
-| `add_text` | Adds a reading text with comprehension questions |
+| `add_text` | Adds a reading text at the learner's level |
 
 ## How it works
 
