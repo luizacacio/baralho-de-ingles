@@ -1,30 +1,26 @@
 # Baralho de inglês
 
-An English-learning app for Brazilian Portuguese speakers. It combines spaced repetition, speaking practice and an AI tutor that adapts to each learner, from A1 to C2.
+[Leia em português](README.pt-BR.md)
 
-**[Open the app](https://luizacacio.github.io/baralho-de-ingles/)** (best in Chrome). The interface is in Portuguese.
+An open-source English-learning app for Brazilian Portuguese speakers, with AI at the center. It follows your progress, corrects what you say and turns your mistakes into cards for spaced repetition.
+
+**[Open the app](https://luizacacio.github.io/baralho-de-ingles/)** (best in Chrome). The interface is in Portuguese. You bring your own API keys: there is no account and no server of ours in the middle.
 
 ![Today screen, with cards due and the current level](docs/today.png)
 
-## Features
+## What it does
 
-- **Level test.** Short adaptive test, then a free writing or speaking answer that the tutor evaluates.
-- **Vocabulary path.** 30 word groups, five per level. The next group opens when 80% of the current one sticks.
-- **Decks.** Ready-made topics, or any topic you type. The AI writes the cards at your level.
-- **Speaking.** Say the sentence and see which words were missed. Your first and latest recordings are kept, so you can hear your progress.
-- **Tutor.** Finds patterns in your mistakes and adds reinforcement cards.
-- **Teacher in Claude or ChatGPT.** An MCP server lets the assistant you already use read your mistakes and send cards and texts to the app. See [server](server/README.md).
-- **Reading.** Generated texts at your level, with audio and a translation for every word you tap. Read aloud and see each mistake as it happens: say the word again to fix it. Tap a word to make a card.
+- **Voice calls in real time.** Talk with the AI in a job interview, a team meeting, a support call or any situation you type. You can interrupt it, and the screen suggests what to say. At the end, your mistakes become cards.
+- **Reading aloud, corrected live.** The app follows you word by word and shows each mistake as it happens. Say the word again to fix it.
+- **Pronunciation by sound.** With an Azure key, it says which sound went wrong, such as "th" in _think_ that came out as "t".
+- **Spaced repetition.** Cards come back on the right day, with a variation of the SM-2 algorithm.
+- **Content at your level.** A test places you from A1 to C2. The AI then writes cards and texts for that level, on any topic.
+- **A tutor that studies your mistakes** and adds reinforcement cards.
+- **A teacher in Claude or ChatGPT.** An optional [MCP server](server/README.md) lets the assistant you already use read your progress and send you cards and texts.
 
-## Screenshots
-
-Speaking practice, with the missed word marked:
-
-![Review screen showing the sentence, the missed word and the grades](docs/review.png)
-
-Reading aloud, with a score and the words to practise:
-
-![Reading screen with a score and a list of missed words](docs/reading.png)
+|                    Live call                     |                       Speaking                       |                   Reading                   |
+| :----------------------------------------------: | :--------------------------------------------------: | :-----------------------------------------: |
+| ![Live call with hints on screen](docs/call.png) | ![Card with the missed word marked](docs/review.png) | ![Score and missed words](docs/reading.png) |
 
 The screenshots use sample data.
 
@@ -33,41 +29,65 @@ The screenshots use sample data.
 No build step and no dependencies.
 
 ```bash
+git clone https://github.com/luizacacio/baralho-de-ingles.git
+cd baralho-de-ingles
 python3 -m http.server 8000
 ```
 
 Open http://localhost:8000 in Chrome.
 
-To turn on the AI tutor, open **Ajustes**. Sign in with OpenRouter in one click, or paste a key from Anthropic, OpenAI, Google Gemini, OpenRouter, Groq, Mistral or DeepSeek. The app loads the models your key can use. Reviews, audio and speech work without it.
+## Connect your keys
 
-## Your API key
+Everything is set in the app itself, in **Ajustes** (the icon at the top right). Reviews, audio and basic speech correction work without any key.
 
-Each key is saved in your browser's `localStorage` and sent only to its provider. No server of this project ever sees it. Use a key with a low spending limit, and do not save it on a shared computer. For a public product, move the calls to a backend instead.
+| Key                                                  | What it turns on                                        | Cost                              |
+| ---------------------------------------------------- | ------------------------------------------------------- | --------------------------------- |
+| **OpenAI**                                           | Tutor, card and text writing, live calls                | Pay per use                       |
+| **Google Gemini**                                    | The same                                                | Has a free tier                   |
+| **Anthropic, OpenRouter, Groq, Mistral or DeepSeek** | Tutor, card and text writing, turn-by-turn conversation | Depends on the provider           |
+| **Azure AI Speech**                                  | Score of each sound, and natural voices                 | Free F0 plan with a monthly limit |
+
+One AI key is enough to start. Add Azure for pronunciation. Step by step: **[docs/api-keys.md](docs/api-keys.md)**.
+
+Each key is saved in your browser's `localStorage` and goes only to its own provider. Use keys with a spending limit, and do not save them on a shared computer.
 
 ## How it works
 
-| Part | Technology |
-| --- | --- |
-| Interface | HTML, CSS and JavaScript in `index.html` |
-| Scheduling | A variation of the SM-2 algorithm |
-| Speech correction | Word alignment (longest common subsequence) |
-| Storage | IndexedDB |
-| Speech | Web Speech API and MediaRecorder |
-| MCP server | Node, official MCP SDK and Redis, in `server/` |
-| AI | Seven providers behind one interface in `providers.js`, OAuth with PKCE for OpenRouter |
+Plain HTML, CSS and JavaScript, with no framework.
 
-`local.js` connects the page to the browser. The same `index.html` also runs as a Claude artifact, where the platform provides storage, speech and AI.
+```
+index.html          the page
+css/app.css         styles
+js/app/             the app: one file per screen or subject
+js/platform/        what the page needs from outside: storage, AI, speech and voice
+  local.js            storage in IndexedDB and speech recognition of the browser
+  providers.js        seven AI providers behind one interface
+  live.js             live call: sound, echo protection, turns, reconnection
+  live-openai.js      engine for the OpenAI Realtime API
+  live-gemini.js      engine for the Gemini Live API
+  azure.js            pronunciation scores and neural voices
+  teacher.js          connection with the MCP server
+server/             optional MCP server (Node and Redis)
+android/            Android app, built without Gradle
+tests/              tests of the scheduler and of the word comparison
+```
+
+Some decisions worth a look:
+
+- **Live correction** aligns what was heard with the text by longest common subsequence. A mistake shows only after two correct words ahead, because speech recognizers change their mind ([read-aloud.js](js/app/read-aloud.js)).
+- **Live calls** keep the voice fast by sending hints, corrections and pronunciation scores through separate requests, next to the conversation ([live-call.js](js/app/live-call.js)).
+- **Echo protection** compares the microphone with what leaks from the loudspeaker, so the model does not interrupt itself ([live.js](js/platform/live.js)).
 
 ## Limits
 
-- Speech correction compares words. It does not score accent or individual sounds.
-- In Chrome, speech recognition sends audio to Google.
-- Data stays in one browser and does not sync between devices. If you connect the MCP server, it keeps a text summary of your progress.
+- Live calls and Azure voices are recent, and were tested mostly with simulated services. Reports are welcome.
+- Without an Azure key, speech correction only compares words. With one, sounds are scored against American English.
+- In Chrome, the built-in speech recognition sends audio to Google. In a live call the audio goes to the service of your key, and with Azure on it also goes to Microsoft.
+- Data stays in one browser and does not sync between devices.
 
-## Next steps
+## Contributing
 
-- Pronunciation scores for each sound with Azure AI Speech
-- Accounts and sync between devices
+Ideas, bug reports and pull requests are welcome, in English or Portuguese. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
