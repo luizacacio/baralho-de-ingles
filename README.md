@@ -13,6 +13,7 @@ An English-learning app for Brazilian Portuguese speakers. It combines spaced re
 - **Decks.** Ready-made topics, or any topic you type. The AI writes the cards at your level.
 - **Speaking.** Say the sentence and see which words were missed. Your first and latest recordings are kept, so you can hear your progress.
 - **Tutor.** Finds patterns in your mistakes and adds reinforcement cards.
+- **Teacher in Claude or ChatGPT.** An MCP server lets the assistant you already use read your mistakes and send cards and texts to the app. See [server](server/README.md).
 - **Reading.** Generated texts at your level, with audio and comprehension questions. Read a text aloud to get a score, your speed and the words to practise. Tap a word to make a card.
 
 ## Screenshots
@@ -37,11 +38,11 @@ python3 -m http.server 8000
 
 Open http://localhost:8000 in Chrome.
 
-To turn on the AI tutor, open **Ajustes** and paste your own Anthropic API key. Reviews, audio and speech work without it.
+To turn on the AI tutor, open **Ajustes**. Sign in with OpenRouter in one click, or paste a key from Anthropic, OpenAI, Google Gemini, OpenRouter, Groq, Mistral or DeepSeek. The app loads the models your key can use. Reviews, audio and speech work without it.
 
 ## Your API key
 
-The key is saved in your browser's `localStorage` and sent only to `api.anthropic.com`. There is no server. Use a key with a low spending limit, and do not save it on a shared computer. For a public product, move the calls to a backend instead.
+Each key is saved in your browser's `localStorage` and sent only to its provider. No server of this project ever sees it. Use a key with a low spending limit, and do not save it on a shared computer. For a public product, move the calls to a backend instead.
 
 ## How it works
 
@@ -52,7 +53,8 @@ The key is saved in your browser's `localStorage` and sent only to `api.anthropi
 | Speech correction | Word alignment (longest common subsequence) |
 | Storage | IndexedDB |
 | Speech | Web Speech API and MediaRecorder |
-| AI | Anthropic Messages API |
+| MCP server | Node, official MCP SDK and Redis, in `server/` |
+| AI | Seven providers behind one interface in `providers.js`, OAuth with PKCE for OpenRouter |
 
 `local.js` connects the page to the browser. The same `index.html` also runs as a Claude artifact, where the platform provides storage, speech and AI.
 
@@ -60,7 +62,7 @@ The key is saved in your browser's `localStorage` and sent only to `api.anthropi
 
 - Speech correction compares words. It does not score accent or individual sounds.
 - In Chrome, speech recognition sends audio to Google.
-- Data stays in one browser and does not sync between devices.
+- Data stays in one browser and does not sync between devices. If you connect the MCP server, it keeps a text summary of your progress.
 
 ## Next steps
 

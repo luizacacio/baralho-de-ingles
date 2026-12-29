@@ -96,9 +96,19 @@ nav svg,#gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-wi
 <div class="box"><label for="slev">Meu nível<select id="slev"></select></label><p class="mut small">O teste ajusta sozinho, mas você pode mudar.</p><button id="retest">Fazer o teste de nível</button></div>
 <div class="box"><label for="lim">Cartões novos por dia<select id="lim"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></label></div>
 <div class="box"><form id="gform"><label for="goal">Para que você quer o inglês?<input id="goal" maxlength="200" placeholder="Ex.: entrevistas de TI no exterior"></label><button>Salvar objetivo</button></form><p class="mut small">O professor usa isso para escolher palavras e temas.</p></div>
-<div class="box"><b>Inteligência artificial</b><p id="aist"></p><form id="kform" hidden><label for="akey">Chave de API da Anthropic<input id="akey" type="password" autocomplete="off" placeholder="sk-ant-…"></label><label for="amodel">Modelo<input id="amodel"></label><div class="row"><button class="main">Salvar chave</button><button type="button" id="kdel">Apagar chave</button></div><p class="mut small">A chave fica só neste navegador e vai direto para a Anthropic. Use uma chave com limite de gasto e não salve em computador compartilhado.</p></form></div></section>
+<div class="box"><b>Inteligência artificial</b><p id="aist"></p><div id="kbox" hidden><div id="orbox"><button id="orbtn" class="main">Conectar com um clique</button><p class="mut small">Entra pelo OpenRouter, sem copiar chave. Uma conta só dá acesso a Claude, GPT, Gemini e outros. O uso sai dos seus créditos lá, não da assinatura do Claude ou do ChatGPT.</p><p style="margin-top:18px"><b>Ou use sua chave</b></p></div>
+<form id="kform"><label for="aprov">Provedor<select id="aprov"></select></label><label for="akey">Chave de API<input id="akey" type="password" autocomplete="off"></label><p class="small" style="margin:0"><a id="alink" target="_blank" rel="noopener" style="color:var(--blue)">Criar uma chave</a></p><button class="main" id="kgo">Conectar</button></form>
+<div id="mbox" hidden style="margin-top:16px"><label for="amodel">Modelo<select id="amodel"></select></label><div class="row" style="margin-top:12px"><button id="ktest">Testar</button><button id="kdel" class="ghost">Apagar chave</button></div></div>
+<p class="mut small">Cada chave fica só neste aparelho e vai direto para o provedor. Prefira uma chave com limite de gasto e não salve em computador compartilhado.</p></div></div>
+<div class="box" id="tbox" hidden><b>Professor no Claude ou no ChatGPT</b><p>Converse no app que você já usa. Ele vê seus erros e manda cartões e textos para cá.</p>
+<div id="toff"><button id="ton" class="main">Criar minha conexão</button></div>
+<div id="tlive" hidden><label for="turl">Seu endereço<input id="turl" readonly></label><div class="row" style="margin-top:10px"><button id="tcopy" class="main">Copiar endereço</button><button id="tsync">Buscar agora</button><button id="tdel" class="ghost">Desconectar</button></div>
+<details style="margin-top:14px"><summary><b>Como conectar no Claude</b></summary><p>Abra <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener" style="color:var(--blue)">os conectores do Claude</a>, clique em Add, depois em Add custom connector, cole o endereço e continue.</p></details>
+<details style="margin-top:8px"><summary><b>Como conectar no ChatGPT</b></summary><p>No <a href="https://chatgpt.com" target="_blank" rel="noopener" style="color:var(--blue)">ChatGPT pelo navegador</a>, abra Plugins, clique no botão de mais e em Add custom MCP server. Cole o endereço em Server URL e escolha No authentication.</p></details>
+<p style="margin-top:14px">Depois peça na conversa: “Veja meus erros no Baralho de inglês e me dê uma aula”.</p></div>
+<p class="mut small">Vai para o servidor um resumo em texto: nível, objetivo, frases dos cartões e erros. Gravações e chaves não vão. O endereço funciona como senha, então não compartilhe. Desconectar apaga tudo do servidor.</p></div></section>
 </main>
-<script src="local.js"></script>
+<script src="config.js"></script><script src="providers.js"></script><script src="local.js"></script><script src="teacher.js"></script>
 <script>
 {
 /*LOGIC*/
@@ -157,7 +167,7 @@ const nameOf=id=>{const m=/^([ABC][12])-([1-5])$/.exec(id);return decks[id]?.nam
 const pool=()=>cards.filter(c=>study?deckOf(c)===study:!decks[deckOf(c)]?.off);
 let extra=0;const newLeft=()=>S.limit+extra-(days[key(Date.now())]?.novo||0);
 const Q=()=>queue(pool(),Date.now(),newLeft());
-const aiErr=e=>e?.code==='no_key'?'Coloque sua chave de API em Ajustes para usar a IA.':e?.code==='bad_key'?'A chave de API não foi aceita. Confira em Ajustes.':e?.code==='rate_limited'?'Muitos pedidos seguidos. Tente daqui a pouco.':e?.code==='not_granted'?'A IA está desligada para este app. Libere em Permissões.':'A IA não respondeu agora. Tente de novo.';
+const aiErr=e=>e?.code==='no_key'?'Conecte uma IA em Ajustes para usar o professor.':e?.code==='no_credit'?'Sua conta nesse provedor está sem crédito.':e?.code==='bad_model'?'Esse modelo não está disponível para a sua chave. Escolha outro em Ajustes.':e?.code==='bad_key'?'A chave de API não foi aceita. Confira em Ajustes.':e?.code==='rate_limited'?'Muitos pedidos seguidos. Tente daqui a pouco.':e?.code==='not_granted'?'A IA está desligada para este app. Libere em Permissões.':'A IA não respondeu agora. Tente de novo.';
 const who=()=>'O aluno é brasileiro e está no nível '+lvl()+' do quadro europeu.'+(S.goal?' Objetivo dele: '+JSON.stringify(S.goal)+'.':' Trabalha com TI.');
 
 /* áudio */
@@ -433,12 +443,58 @@ $('tres').onclick=e=>{if(e.target.dataset.a){T=null;$('ptxt').value='';go('baral
 /* ajustes */
 $('tl').innerHTML=LV.map(l=>`<option value="${l}">${l}, ${LN[l].toLowerCase()}</option>`).join('');$('slev').innerHTML='<option value="">Ainda não sei</option>'+$('tl').innerHTML;
 function drawSet(){$('slev').value=S.level||'';$('lim').value=S.limit;if(document.activeElement!==$('goal')&&!$('goal').value)$('goal').value=S.goal||'';
-  const k=self.claude?.local;$('kform').hidden=!k;$('aist').textContent=k?(k.hasKey()?'Professor ligado com a sua chave.':'Coloque sua chave para ligar o professor. Sem ela, a revisão e a leitura continuam funcionando.'):sample?'O professor usa o Claude da sua conta. Aqui não precisa de chave de API.':'A IA não está disponível nesta tela.';if(k&&!$('amodel').value)$('amodel').value=k.model()}
+  const k=self.claude?.local;$('kbox').hidden=!k;$('aist').textContent=k?'':sample?'O professor usa o Claude da sua conta. Aqui não precisa de chave de API.':'A IA não está disponível nesta tela.';if(k)drawAi();drawTeacher()}
 $('slev').onchange=()=>{S.level=$('slev').value;S.why='';tlv='';saveS()};$('retest').onclick=startTest;
 $('lim').onchange=()=>{S.limit=+$('lim').value;saveS();cur=null};
 $('gform').onsubmit=e=>{e.preventDefault();S.goal=$('goal').value.trim();saveS();say('Objetivo salvo.')};
-$('kform').onsubmit=e=>{e.preventDefault();self.claude.local.set($('akey').value.trim(),$('amodel').value.trim());$('akey').value='';say('Chave salva neste navegador.');drawSet()};
-$('kdel').onclick=()=>{self.claude.local.set('','');say('Chave apagada.');drawSet()};
+const AI=self.claude?.local?.ai;let lists={};
+function fillModels(l){const m=AI.model(),g=[...new Set(l.map(x=>x.group||''))].sort(),o=x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`;
+  $('amodel').innerHTML=(l.some(x=>x.id===m)||!m?'':o({id:m,name:m}))+(g.length>1?g.map(n=>`<optgroup label="${esc(n)}">${l.filter(x=>x.group===n).map(o).join('')}</optgroup>`).join(''):l.map(o).join(''));$('amodel').value=m}
+function drawAi(){const id=AI.provider,p=AI.all.find(x=>x.id===id),on=AI.hasKey();
+  if(!$('aprov').options.length)$('aprov').innerHTML=AI.all.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+  $('aprov').value=id;$('alink').href=p.keys;$('akey').placeholder=on?'Chave salva. Cole outra para trocar':'Cole sua chave aqui';$('orbox').hidden=!AI.canSignIn;$('mbox').hidden=!on;
+  $('aist').textContent=on?'Professor ligado com '+p.name+'.':'Conecte uma IA para ligar o professor. Sem ela, a revisão e a leitura continuam funcionando.';
+  if(on){fillModels(lists[id]||[]);if(!lists[id]){lists[id]=[];AI.models(id).then(l=>{lists[id]=l;if(AI.provider===id)fillModels(l)}).catch(e=>{delete lists[id];if(view==='ajustes')say(aiErr(e))})}}}
+if(AI){
+  $('aprov').onchange=()=>{AI.use($('aprov').value);$('akey').value='';drawAi()};
+  $('kform').onsubmit=async e=>{e.preventDefault();const k=$('akey').value.trim();if(!k)return $('akey').focus();const b=$('kgo'),id=$('aprov').value;b.disabled=true;b.textContent='Conferindo a chave…';
+    try{lists[id]=await AI.connectKey(k,id);$('akey').value='';say('Conectado. '+lists[id].length+' modelos disponíveis.')}catch(x){say(aiErr(x))}b.disabled=false;b.textContent='Conectar';drawAi()};
+  $('amodel').onchange=()=>{AI.setModel($('amodel').value);say('Modelo trocado.')};
+  $('kdel').onclick=()=>{delete lists[AI.provider];AI.forget();say('Chave apagada deste aparelho.');drawAi()};
+  $('ktest').onclick=async()=>{const b=$('ktest');b.disabled=true;b.textContent='Testando…';try{await sample('Responda apenas: ok');say('Funcionou. O professor está pronto.')}catch(e){say(aiErr(e))}b.disabled=false;b.textContent='Testar'};
+  $('orbtn').onclick=()=>AI.signIn().catch(()=>say('Não consegui abrir o OpenRouter. Tente de novo.'));
+  AI.returning?.then(l=>{lists.openrouter=l;say('Conectado pelo OpenRouter. '+l.length+' modelos disponíveis.');if(view==='ajustes')drawAi()},()=>say('A conexão com o OpenRouter não foi concluída. Tente de novo.'));
+}
+
+/* professor pelo MCP */
+const TE=self.claude?.local?.teacher;let syncing=false,leaving=false;
+function drawTeacher(){$('tbox').hidden=!TE;if(!TE)return;$('toff').hidden=TE.on;$('tlive').hidden=!TE.on;$('turl').value=TE.on?TE.address:''}
+function summary(){const now=Date.now(),cut=(s,n)=>String(s??'').trim().slice(0,n);let st=0;for(let i=days[key(now)]?.n?0:1;days[key(plus(now,-i)+36e5)]?.n;i++)st++;
+  return{level:LV.includes(S.level)?S.level:null,goal:cut(S.goal,200),streakDays:st,cards:{total:cards.length,seen:cards.filter(c=>c.reps).length,mastered:cards.filter(c=>c.ivl>=21).length,due:cards.filter(c=>c.reps&&c.due<=now).length},
+    mistakes:cards.filter(c=>tries[c.id]?.at(-1)?.score<100).sort((a,b)=>tries[b.id].at(-1).at-tries[a.id].at(-1).at).slice(0,20).map(c=>({expected:cut(c.en,300),heard:cut(tries[c.id].at(-1).heard,400),score:+tries[c.id].at(-1).score||0})),
+    hardCards:cards.filter(c=>c.lapses||c.reps&&c.ease<2.3).slice(0,20).map(c=>cut(c.en,300)),
+    reading:Object.entries(reads).filter(([id,x])=>x.length&&texts.some(t=>t.id===id)).sort((a,b)=>b[1].at(-1).at-a[1].at(-1).at).slice(0,5).map(([id,x])=>({title:cut(texts.find(t=>t.id===id).title,120),score:+x.at(-1).score||0,missedWords:(x.at(-1).miss||[]).slice(0,30).map(w=>cut(w,60))})),
+    decks:ids().slice(0,60).map(i=>({name:cut(nameOf(i),60),cards:cards.filter(c=>deckOf(c)===i).length})),sentences:cards.slice(-150).map(c=>cut(c.en,300))}}
+async function sync(loud){
+  if(!TE?.on||!loaded||syncing||busy)return;syncing=true;
+  try{const items=await TE.inbox();let nc=0,nt=0;
+    for(const it of items){
+      if(it.type==='cards'){const d=slug(it.deck);if(!decks[d])await db.doc('decks/'+d).set({name:String(it.deck).slice(0,60),level:lvl(),created:Date.now()});
+        for(const[i,c]of it.cards.entries()){const ref=db.doc('cards/m-'+it.id+'-'+i);if((await ref.get()).exists)continue;await ref.set({en:String(c.en).slice(0,300),pt:String(c.pt).slice(0,300),note:String(c.note||'').slice(0,300),deck:d,created:Date.now()+i,reps:0});nc++}}
+      if(it.type==='text'){const ref=db.doc('texts/m-'+it.id);if(!(await ref.get()).exists){await ref.set({title:String(it.title).slice(0,120),level:LV.includes(it.level)?it.level:lvl(),body:String(it.body).slice(0,9000),questions:(it.questions||[]).map(q=>({q:String(q.q),options:q.options.map(String),answer:+q.answer})),created:Date.now()});nt++}}
+      await TE.received([it.id])}
+    await TE.send(summary());
+    const got=[nc&&(nc===1?'1 cartão':nc+' cartões'),nt&&(nt===1?'1 texto':nt+' textos')].filter(Boolean).join(' e ');
+    if(got)say('Seu professor mandou '+got+'.');else if(loud)say('Tudo em dia. Nada novo por enquanto.')}
+  catch(e){if(leaving);else if(e?.code==='gone'){TE.forget();drawTeacher();say('Sua conexão com o professor expirou. Crie outra em Ajustes.')}else if(loud)say(e?.code==='rate_limited'?'Muitos pedidos seguidos. Tente daqui a pouco.':'Não consegui falar com o servidor. Tente de novo.')}
+  syncing=false}
+if(TE){
+  $('ton').onclick=async()=>{const b=$('ton');b.disabled=true;b.textContent='Criando…';try{await TE.connect();drawTeacher();await sync();say('Conexão criada. Agora copie o endereço.')}catch(e){say(e?.code==='rate_limited'?'Muitas conexões criadas. Tente daqui a uma hora.':'Não consegui falar com o servidor. Tente de novo.')}b.disabled=false;b.textContent='Criar minha conexão'};
+  $('tcopy').onclick=async()=>{try{await navigator.clipboard.writeText(TE.address);say('Endereço copiado.')}catch{$('turl').focus();$('turl').select();say('Selecionei o endereço. Copie por aqui.')}};
+  $('tsync').onclick=()=>sync(true);
+  $('tdel').onclick=async()=>{leaving=true;try{await TE.disconnect();say('Desconectado. O resumo foi apagado do servidor.')}catch{say('Não consegui apagar agora. Tente de novo com internet.')}leaving=false;drawTeacher()};
+  setInterval(()=>{if(document.visibilityState==='visible')sync()},60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});setTimeout(sync,4000);
+}
 
 /* navegação */
 const V=['hoje','revisar','ler','baralho','evolucao','teste','ajustes'];

@@ -1,5 +1,5 @@
 // Runs the app outside claude.ai. It offers the same interface the page expects there:
-// db -> IndexedDB, dictation -> Web Speech API, sample -> Anthropic API with the user's own key.
+// db -> IndexedDB, dictation -> Web Speech API, sample -> the AI provider the user chose (providers.js).
 {
 const opened = new Promise((ok, no) => {
   const r = indexedDB.open('baralho-ingles', 1);
@@ -61,33 +61,10 @@ const db = {
   })
 };
 
-// The key stays in this browser's localStorage and is sent only to api.anthropic.com.
-const local = {
-  hasKey: () => !!localStorage.anthropicKey,
-  model: () => localStorage.anthropicModel || 'claude-sonnet-5-6',
-  set(key, model) {
-    if (key) localStorage.anthropicKey = key;
-    else if (!model) delete localStorage.anthropicKey;
-    if (model) localStorage.anthropicModel = model;
-  }
-};
+const ai = self.aiProviders;
+const local = { ai, hasKey: () => ai.hasKey() };
 async function sample(input, opts = {}) {
-  if (!local.hasKey()) throw { code: 'no_key' };
-  let r;
-  try {
-    r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-api-key': localStorage.anthropicKey,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true'
-      },
-      body: JSON.stringify({ model: local.model(), max_tokens: 8000, messages: typeof input === 'string' ? [{ role: 'user', content: input }] : input })
-    });
-  } catch { throw { code: 'unavailable' }; }
-  if (!r.ok) throw { code: r.status === 401 || r.status === 403 ? 'bad_key' : r.status === 429 ? 'rate_limited' : 'upstream_error' };
-  const text = (await r.json()).content.filter(b => b.type === 'text').map(b => b.text).join('');
+  const text = await ai.ask(typeof input === 'string' ? [{ role: 'user', content: input }] : input);
   opts.onText?.({ text, delta: text });
   return { text, truncated: false };
 }
