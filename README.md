@@ -2,7 +2,9 @@
 
 An English-learning app for Brazilian Portuguese speakers. It combines spaced repetition, speaking practice and an AI tutor that adapts to each learner, from A1 to C2.
 
-The interface is in Portuguese.
+**[Open the app](https://luizacacio.github.io/baralho-de-ingles/)** (best in Chrome). The interface is in Portuguese.
+
+![Today screen, with cards due and the current level](docs/today.png)
 
 ## Features
 
@@ -13,6 +15,18 @@ The interface is in Portuguese.
 - **Tutor.** Finds patterns in your mistakes and adds reinforcement cards.
 - **Reading.** Generated texts at your level, with audio and comprehension questions. Read a text aloud to get a score, your speed and the words to practise. Tap a word to make a card.
 
+## Screenshots
+
+Speaking practice, with the missed word marked:
+
+![Review screen showing the sentence, the missed word and the grades](docs/review.png)
+
+Reading aloud, with a score and the words to practise:
+
+![Reading screen with a score and a list of missed words](docs/reading.png)
+
+The screenshots use sample data.
+
 ## Run it
 
 No build step and no dependencies.
@@ -21,7 +35,7 @@ No build step and no dependencies.
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000 in Chrome. It also works on GitHub Pages.
+Open http://localhost:8000 in Chrome.
 
 To turn on the AI tutor, open **Ajustes** and paste your own Anthropic API key. Reviews, audio and speech work without it.
 
@@ -52,3 +66,7 @@ The key is saved in your browser's `localStorage` and sent only to `api.anthropi
 
 - Pronunciation scores for each sound with Azure AI Speech
 - Accounts and sync between devices
+
+## License
+
+[MIT](LICENSE)
