@@ -218,6 +218,18 @@ header :focus-visible,
   background: var(--pop);
   color: #141826;
 }
+/* the logo: the first letter is the parrot */
+header h1 {
+  display: flex;
+  align-items: flex-end;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+header h1 svg {
+  height: 31px;
+  margin: 0 1px 3px 0;
+}
 header .in {
   display: flex;
   gap: 12px;
