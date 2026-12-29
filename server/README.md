@@ -22,7 +22,7 @@ There are no accounts. **The address works like a password:** anyone who has it 
 
 1. Import this repository in Vercel and set **Root Directory** to `server`.
 2. In **Storage**, add an Upstash Redis database and connect it to the project. It creates `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
-3. Redeploy, then put the project's address in `config.js`, at the root of the repository.
+3. Redeploy, then put the project's address in `js/config.js`.
 
 ## Test
 
