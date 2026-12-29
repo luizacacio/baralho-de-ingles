@@ -1,0 +1,11 @@
+node_modules/
+.env*
+.vercel/
+
+# Android: build output, downloads and the signing key
+android/build/
+android/vendor/
+*.apk
+*.idsig
+*.jks
+*.senha
