@@ -1,10 +1,12 @@
-# Baralho de inglês
+# <img src="icon.svg" width="36" alt=""> ōmu
 
 [Leia em português](README.pt-BR.md)
 
-An open-source English-learning app for Brazilian Portuguese speakers, with AI at the center. It follows your progress, corrects what you say and turns your mistakes into cards for spaced repetition.
+**Learn English by speaking.** _Ōmu_ is Japanese for parrot, the bird that learns to talk by repeating.
 
-**[Open the app](https://luizacacio.github.io/baralho-de-ingles/)** (best in Chrome). The interface is in Portuguese. You bring your own API keys: there is no account and no server of ours in the middle.
+An open-source app for Brazilian Portuguese speakers, with AI at the center. It follows your progress, corrects what you say and turns your mistakes into cards for spaced repetition.
+
+**[Open the app](https://luizacacio.github.io/omu/)** (best in Chrome). The interface is in Portuguese. You bring your own API keys: there is no account and no server of ours in the middle.
 
 ![Today screen, with cards due and the current level](docs/today.png)
 
@@ -29,8 +31,8 @@ The screenshots use sample data.
 No build step and no dependencies.
 
 ```bash
-git clone https://github.com/luizacacio/baralho-de-ingles.git
-cd baralho-de-ingles
+git clone https://github.com/luizacacio/omu.git
+cd omu
 python3 -m http.server 8000
 ```
 
@@ -57,6 +59,7 @@ Plain HTML, CSS and JavaScript, with no framework.
 
 ```
 index.html          the page
+icon.svg            the parrot
 css/app.css         styles
 js/app/             the app: one file per screen or subject
 js/platform/        what the page needs from outside: storage, AI, speech and voice

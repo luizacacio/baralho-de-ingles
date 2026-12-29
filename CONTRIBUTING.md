@@ -4,7 +4,7 @@ Thanks for the interest! Issues and pull requests are welcome in English or Port
 
 ## Report a problem
 
-Open an [issue](https://github.com/luizacacio/baralho-de-ingles/issues) with the device, the browser, the provider in use and what you expected. **Never paste an API key**, not even in a screenshot.
+Open an [issue](https://github.com/luizacacio/omu/issues) with the device, the browser, the provider in use and what you expected. **Never paste an API key**, not even in a screenshot.
 
 ## Change the code
 

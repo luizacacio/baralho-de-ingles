@@ -1,10 +1,12 @@
-# Baralho de inglês
+# <img src="icon.svg" width="36" alt=""> ōmu
 
 [Read it in English](README.md)
 
-App aberto para brasileiros aprenderem inglês, com a IA no centro. Ela acompanha seu progresso, corrige o que você fala e transforma seus erros em cartões de repetição espaçada.
+**Aprenda inglês falando.** _Ōmu_ é papagaio em japonês, o bicho que aprende a falar repetindo.
 
-**[Abrir o app](https://luizacacio.github.io/baralho-de-ingles/)** (melhor no Chrome). Você usa as suas próprias chaves de API: não tem cadastro nem servidor nosso no meio.
+App aberto para brasileiros, com a IA no centro. Ela acompanha seu progresso, corrige o que você fala e transforma seus erros em cartões de repetição espaçada.
+
+**[Abrir o app](https://luizacacio.github.io/omu/)** (melhor no Chrome). Você usa as suas próprias chaves de API: não tem cadastro nem servidor nosso no meio.
 
 ![Tela Hoje, com os cartões do dia e o nível atual](docs/today.png)
 
@@ -29,8 +31,8 @@ As imagens usam dados de exemplo.
 Sem build e sem dependências.
 
 ```bash
-git clone https://github.com/luizacacio/baralho-de-ingles.git
-cd baralho-de-ingles
+git clone https://github.com/luizacacio/omu.git
+cd omu
 python3 -m http.server 8000
 ```
 
