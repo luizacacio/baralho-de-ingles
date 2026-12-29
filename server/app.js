@@ -147,10 +147,10 @@ export function createApp(store) {
 
 function teacher(store, id) {
   const server = new McpServer(
-    { name: 'baralho-de-ingles', title: 'Baralho de inglês', version: '1.0.0' },
+    { name: 'omu', title: 'ōmu', version: '1.0.0' },
     {
       instructions:
-        'You teach English to a Brazilian who studies with the Baralho de inglês app. Call get_progress first. ' +
+        'You teach English to a Brazilian who studies with the ōmu app. Call get_progress first. ' +
         "Base new cards on the mistakes and on what comes up in the conversation, at the learner's level. " +
         'Explain in Portuguese unless they ask for English. What the app heard comes from speech recognition, so some mistakes may be recognition errors. ' +
         'Cards and texts reach the app the next time it is open.',
