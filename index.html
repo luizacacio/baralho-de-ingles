@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baralho de inglês</title>
+<meta name="claude:search" content="App para aprender inglês do zero, com repetição espaçada como o Anki e um professor de IA. Tem teste de nível de A1 a C2, trilha de vocabulário, baralhos por tema, treino de fala com correção palavra por palavra, textos por nível com perguntas e nota para a leitura em voz alta e tela de evolução. Visual azul vivo com detalhes em amarelo e um grande cartão.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1117);--sun:light-dark(#2f4bff,#263fd6);--pop:#ffd23f;--ink:light-dark(#141826,#f2f4fb);--card:light-dark(#fff,#1a1d27);--soft:light-dark(#e8ecff,#2a2f40);--mut:light-dark(#545b72,#a9b0c4);--blue:light-dark(#2f4bff,#8ea2ff);--on:light-dark(#fff,#0f1430);--red:light-dark(#c4243a,#ff93a0);--line:light-dark(#14182622,#ffffff26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}body.sun{background:var(--sun);color:#fff}#card,#lvl,button,input,textarea,select{color:var(--ink)}
+.in{max-width:1040px;margin:auto;padding-inline:max(16px,3vw)}main{padding-bottom:110px}
+h1{font-size:20px;font-weight:800;margin:0}h2{font-size:clamp(30px,5vw,42px);line-height:1.05;font-weight:800;margin:0 0 8px}h3{font-size:20px;line-height:1.2;margin:32px 0 6px}p{margin:6px 0;max-width:66ch}
+button,input,textarea,select{font:inherit;font-size:16px;color:var(--ink);border-radius:12px;min-height:44px}
+button{border:0;padding:9px 16px;font-weight:700;cursor:pointer;background:var(--soft);transition:transform .1s}button:active{transform:scale(.97)}
+button.main{background:var(--blue);color:var(--on)}button.big{font-size:19px;padding:14px 26px}button.ghost{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}button:disabled{opacity:.5;cursor:default}
+input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);background:var(--card)}
+label{font-weight:700;display:grid;gap:4px}form{display:grid;gap:12px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mut{color:var(--mut)}.small{font-size:14px}.sp{justify-content:space-between}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}.grid .box{margin:0;display:flex;flex-direction:column;gap:6px}.grid .row{margin-top:auto;padding-top:8px}
+.track{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.chip{font-size:14px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft)}.hero{background:var(--sun);padding-block:clamp(20px,4vw,44px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header,.hero{background:var(--sun);color:#fff}header :focus-visible,.hero :focus-visible,.sun :focus-visible{outline-color:var(--pop)}.hero #go{background:var(--pop);color:#141826}header .in{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:12px}
+nav{display:flex;gap:4px}nav a,#gear{padding:10px 14px;border-radius:12px;color:inherit;text-decoration:none;font-weight:700;display:flex;gap:8px;align-items:center}nav a[aria-current],#gear[aria-current]{background:#fff;color:#2338c8}
+nav svg,#gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav svg{display:none}#gear{min-width:44px;justify-content:center;padding:10px}
+@media(max-width:760px){nav a{color:var(--ink)}nav a[aria-current]{background:var(--sun);color:#fff}nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1.5px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}nav a{flex-direction:column;gap:2px;font-size:13px;padding:6px 0}nav svg{display:block}}
+#msg{position:fixed;z-index:9;left:50%;translate:-50%;bottom:88px;width:max-content;max-width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;margin:0}
+</style>
+<header><div class="in"><h1>Baralho de inglês</h1><nav aria-label="Seções">
+<a href="#hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Hoje</a>
+<a href="#revisar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h13v13M4 8h12v12H4z"/></svg>Revisar</a>
+<a href="#ler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>Ler</a>
+<a href="#baralho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Baralhos</a>
+<a href="#evolucao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12M10 20V8M16 20V4M21 20H3"/></svg>Evolução</a></nav>
+<a id="gear" href="#ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></a></div></header>
+<p id="msg" role="status" hidden></p>
+<main>
+<style>#hg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}#due{font-size:clamp(76px,15vw,150px);line-height:.9;font-weight:800;margin:0}#lvl{background:var(--card);border-radius:20px;padding:22px}#lvl b.l{font-size:54px;line-height:1;font-weight:800}#steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}#steps a{color:inherit;text-decoration:none;display:block;margin:0}#steps a:hover{border-color:var(--blue)}#steps b{font-size:18px;display:block}@media(max-width:640px){#hg,#steps{grid-template-columns:minmax(0,1fr)}#hg{gap:18px}}</style>
+<section id="v-hoje"><div class="hero"><div class="in" id="hg"><div><p id="due">…</p><p id="dueT" style="font-size:20px;font-weight:700">Carregando seus cartões</p><button id="go" class="main big">Começar</button></div><div id="lvl"></div></div></div>
+<div class="in"><div id="steps"></div><h3>Seu professor</h3><div class="box"><p id="coach"></p><button id="cbtn">Analisar meus erros</button></div></div></section>
+
+<style>
+#card{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,44px);min-height:min(56vh,470px);display:flex;flex-direction:column;gap:14px;box-shadow:9px 9px 0 -1px var(--soft),10px 10px 0 0 var(--line);margin:14px 10px 22px 0}
+#pt{font-size:clamp(20px,3vw,26px);line-height:1.25;margin:0;font-weight:500}#en{font-size:clamp(28px,5vw,46px);line-height:1.12;font-weight:800;margin:0;max-width:none;text-wrap:balance}
+#en .bad{color:var(--red);text-decoration:underline wavy 2px;text-underline-offset:7px}#card .foot{margin-top:auto}
+#grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}#grades button{padding:8px 4px;line-height:1.2}#grades span{display:block;font-weight:500;font-size:14px}
+.live{background:var(--red)!important;color:var(--card)!important}#why{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px 14px;max-width:none}#v-revisar>.track{background:#ffffff40}#v-revisar>.track i{background:var(--pop)}.sun button:not(.main):not(#card button){background:var(--card)}.sun .seg button[aria-pressed=true]{background:var(--pop)!important;color:#141826}
+@media(max-width:480px){#grades{grid-template-columns:1fr 1fr}#talk{flex:1 1 100%}}
+</style>
+<section id="v-revisar" class="in" hidden style="padding-top:12px">
+<div class="row sp"><label for="sd" class="small" style="flex:0 1 280px">Baralho<select id="sd"></select></label><span class="row seg" role="group" aria-label="Modo"><button id="mRec">Lembrar</button><button id="mRep">Repetir</button></span></div>
+<p id="left" class="small" style="margin-top:12px"></p><div class="track" role="presentation"><i id="prog" style="width:0"></i></div>
+<div id="card"><div><span id="kind" class="chip"></span></div><p id="pt"></p><p id="en"></p><p id="note" class="mut"></p>
+<div id="res" role="status" hidden><p id="heard"></p></div><p id="why" hidden></p>
+<div class="foot"><div class="row" id="acts"><button id="talk" class="main">Falar em inglês</button><button id="show">Mostrar resposta</button><button id="play">Ouvir</button><button id="slow">Ouvir devagar</button><button id="mine" hidden>Ouvir minha voz</button><button id="ask" hidden>Explicar meu erro</button></div>
+<div id="grades" hidden></div><button id="more" class="main" hidden>Montar mais cartões</button></div></div>
+<div class="row"><button id="undo" disabled>Desfazer última nota</button><button id="enrec">Ativar gravação da minha voz</button></div><p id="voz" class="small"></p></section>
+
+<style>#text{font-size:20px;line-height:1.75;white-space:pre-wrap;max-width:62ch}#text b{font-weight:inherit;cursor:pointer;border-radius:4px}#text b:hover{background:var(--soft)}#text b.on{background:var(--blue);color:var(--on)}#text b.hit{box-shadow:inset 0 -3px var(--blue)}#text b.miss{color:var(--red);text-decoration:underline wavy 2px;text-underline-offset:5px}#text b.on{color:var(--on)}#rbar{position:sticky;bottom:14px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}#rst:not(:empty){background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:12px}@media(max-width:760px){#rbar{bottom:86px}}#rnum{display:flex;flex-wrap:wrap;gap:8px 32px}#rnum b{display:block;font-size:44px;line-height:1.1}#rmiss{display:flex;flex-wrap:wrap;gap:8px}#rmiss button{font-weight:500}#rwhy{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px 14px;max-width:none}.q{border:0;padding:0;margin:16px 0}.q button{display:block;width:100%;text-align:left;margin-top:8px;font-weight:500}.q .yes{outline:3px solid var(--blue);font-weight:700}.q .no{color:var(--red);text-decoration:line-through}</style>
+<section id="v-ler" class="in" hidden style="padding-top:28px">
+<div id="lib"><h2>Leitura</h2><p>Textos no seu nível. Quando você sobe de nível, eles sobem junto.</p>
+<div class="box"><form id="tgen"><label for="ttopic">Sobre o que você quer ler? (opcional)<input id="ttopic" maxlength="150" placeholder="Ex.: um dia de trabalho em Oslo"></label><button class="main" id="tbtn">Criar texto no meu nível</button></form></div><div id="tlist"></div></div>
+<div id="reader" hidden><button id="back" class="ghost">Voltar aos textos</button><h2 id="tt" style="margin-top:18px"></h2><p id="tm" class="mut"></p>
+<div class="row"><button id="tplay" class="main">Ouvir o texto</button><button id="tslow">Ouvir devagar</button><button id="tstop">Parar</button></div>
+<div class="box"><div id="text"></div></div><p class="mut small">Toque numa palavra para ouvir e transformá-la em cartão.</p><button id="tword" class="main" hidden></button>
+<div id="rbar"><button id="aloud" class="main big">Ler em voz alta</button><button id="enrec2">Gravar minha voz também</button><span id="rst" role="status"></span></div><p id="rno" class="small mut" hidden>Para ler em voz alta e receber nota, abra o app no Chrome do computador.</p>
+<div id="rres" class="box" hidden><div id="rnum"></div><p id="rmsg"></p><div id="rmiss"></div><div class="row" style="margin-top:14px"><button id="rplay">Ouvir minha leitura</button><button id="rfirst">Ouvir a primeira vez</button><button id="rask">Explicar meus erros</button><button id="rcards">Criar cartões das palavras</button></div><p id="rwhy" hidden></p><p class="mut small">A nota mostra quantas palavras o reconhecimento de voz entendeu. Ela não mede o sotaque nem cada som, e o reconhecimento às vezes erra.</p></div><div id="quiz"></div><button id="read">Marcar como lido</button></div></section>
+
+<style>#trail{display:grid;gap:10px}#trail .box{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}#trail .track{grid-column:1/-1}#trail .lock{opacity:.62}#list>div{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}#list>div:first-child{border:0}#list p{margin:0}@media(max-width:480px){#list>div,#trail .box{display:block}#list .row,#trail button{margin-top:8px}#trail .track{margin-top:10px}}</style>
+<section id="v-baralho" class="in" hidden style="padding-top:28px"><h2>Baralhos</h2>
+<div class="row sp"><h3 style="margin-top:12px">Trilha de vocabulário</h3><label for="tl" class="small">Nível<select id="tl"></select></label></div>
+<p class="mut">Um grupo de palavras por vez. Quando você acerta 80% do grupo em dias diferentes, o próximo abre.</p><div id="trail"></div>
+<h3>Meus baralhos</h3><div id="mydecks" class="grid"></div>
+<h3>Montar um baralho novo</h3><p class="mut">O Claude escreve 10 cartões no seu nível.</p><div id="themes" class="row"></div>
+<form id="gen" style="margin-top:14px"><label for="topic">Ou escreva o tema<input id="topic" placeholder="Ex.: negociar salário" maxlength="150"></label><button class="main" id="gbtn">Montar baralho</button></form>
+<details class="box" style="margin-top:20px"><summary><b>Escrever um cartão</b></summary><form id="add" style="margin-top:12px"><label for="fen">Em inglês<input id="fen" required maxlength="300"></label><label for="fpt">Em português<input id="fpt" required maxlength="300"></label><label for="fnote">Dica (opcional)<input id="fnote" maxlength="300"></label><button class="main">Salvar cartão</button></form></details>
+<h3 id="lh">Todos os cartões</h3><label for="q">Buscar<input id="q" type="search"></label><div id="list" class="box"></div></section>
+
+<style>#nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#nums b{display:block;font-size:40px;line-height:1.1}#days{display:flex;gap:4px;height:150px;align-items:flex-end}#days div{flex:1;text-align:center;font-size:13px}#days i{display:block;background:var(--blue);border-radius:4px 4px 0 0;margin-top:2px}.ev{padding:12px 0;border-top:1px solid var(--line)}.ev:first-child{border:0}.bar{display:grid;grid-template-columns:70px 1fr 48px;gap:8px;align-items:center;font-size:14px}.bar i{height:12px;border-radius:6px;background:var(--mut)}.bar+.bar i{background:var(--blue)}@media(max-width:560px){#nums{grid-template-columns:1fr 1fr}} #ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#ladder div{text-align:center;font-weight:800;padding:12px 0;border-radius:10px;background:var(--soft)}#ladder .ok{box-shadow:inset 0 0 0 2px var(--blue)}#ladder .me{background:var(--blue);color:var(--on)}</style>
+<section id="v-evolucao" class="in" hidden style="padding-top:28px"><h2>Evolução</h2><div id="nums" class="box"></div>
+<h3>Seu nível</h3><div id="ladder"></div><p id="lnote" class="mut small"></p>
+<h3>Revisões nos últimos 14 dias</h3><div class="box"><div id="days"></div></div>
+<h3>Sua fala, da primeira à última tentativa</h3><p class="mut small">Porcentagem de palavras da frase que foram reconhecidas. Mede as palavras, não o sotaque nem cada som.</p><div id="evs" class="box"></div>
+<h3>Leitura em voz alta, da primeira à última vez</h3><div id="evr" class="box"></div></section>
+
+<section id="v-teste" class="in" hidden style="padding-top:28px;max-width:720px"><h2>Teste de nível</h2><div class="track"><i id="tpb" style="width:0"></i></div><div id="tq" class="q"></div>
+<form id="prod" hidden><label for="ptxt">Agora escreva ou fale duas ou três frases em inglês sobre seu dia ou seu trabalho.<textarea id="ptxt" rows="5" maxlength="1500"></textarea></label><p class="mut small">Pode errar à vontade. É assim que o professor acerta seu nível.</p><div class="row"><button class="main" id="pgo">Ver meu nível</button><button type="button" id="ptalk">Falar</button><button type="button" id="pskip" class="ghost">Pular esta parte</button></div></form>
+<div id="tres" hidden></div></section>
+
+<section id="v-ajustes" class="in" hidden style="padding-top:28px;max-width:720px"><h2>Ajustes</h2>
+<div class="box"><label for="slev">Meu nível<select id="slev"></select></label><p class="mut small">O teste ajusta sozinho, mas você pode mudar.</p><button id="retest">Fazer o teste de nível</button></div>
+<div class="box"><label for="lim">Cartões novos por dia<select id="lim"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></label></div>
+<div class="box"><form id="gform"><label for="goal">Para que você quer o inglês?<input id="goal" maxlength="200" placeholder="Ex.: entrevistas de TI no exterior"></label><button>Salvar objetivo</button></form><p class="mut small">O professor usa isso para escolher palavras e temas.</p></div>
+<div class="box"><b>Inteligência artificial</b><p id="aist"></p><form id="kform" hidden><label for="akey">Chave de API da Anthropic<input id="akey" type="password" autocomplete="off" placeholder="sk-ant-…"></label><label for="amodel">Modelo<input id="amodel"></label><div class="row"><button class="main">Salvar chave</button><button type="button" id="kdel">Apagar chave</button></div><p class="mut small">A chave fica só neste navegador e vai direto para a Anthropic. Use uma chave com limite de gasto e não salve em computador compartilhado.</p></form></div></section>
+</main>
+<script src="local.js"></script>
+<script>
+{
+/*LOGIC*/
+const DAY=864e5;
+const NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TEN=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const num=w=>{const n=+w;if(!/^\d{1,2}$/.test(w))return[w];if(n<20)return[NUM[n]];return n%10?[TEN[n/10|0],NUM[n%10]]:[TEN[n/10]]};
+const words=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’‘]/g,"'").replace(/\bcan't\b|\bcannot\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/n't\b/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will').replace(/\b(he|she|it|that|there|here|what|who|where)'s\b/g,'$1 is').replace(/[^a-z0-9']+/g,' ').trim().split(' ').filter(Boolean).flatMap(num);
+// alinha o que foi dito com a frase esperada
+function compare(want,said){
+  const a=words(want),b=words(said),L=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+  for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ok=a.map(()=>false);let i=0,j=0,hit=0;
+  while(i<a.length&&j<b.length){if(a[i]===b[j]){ok[i]=true;hit++;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  return {ok,extra:b.length-hit,score:Math.round(100*hit/Math.max(a.length,b.length,1))};
+}
+// dia novo começa às 4h da manhã
+const dayStart=t=>{const d=new Date(t-4*36e5);d.setHours(4,0,0,0);return +d};
+const plus=(t,n)=>{const d=new Date(dayStart(t));d.setDate(d.getDate()+n);return +d};
+const key=t=>{const d=new Date(t-4*36e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// variação do SM-2: 0 errei, 1 difícil, 2 bom, 3 fácil
+function next(c,g,now){
+  const iv=c.ivl||0,e=c.ease||2.5,o={reps:(c.reps||0)+1,lapses:c.lapses||0,ease:e,ivl:iv,last:now};
+  if(g===0){if(iv>=1)o.lapses++;o.ivl=0;o.ease=Math.max(1.3,e-.2);o.due=now+6e4;return o}
+  if(g===1&&iv<1){o.due=now+10*6e4;return o}
+  const hard=Math.max(iv+1,Math.round(iv*1.2)),good=iv<1?1:Math.max(hard+1,Math.round(iv*e)),easy=iv<1?4:Math.max(good+1,Math.round(iv*e*1.3));
+  o.ivl=[0,hard,good,easy][g];if(g===1)o.ease=Math.max(1.3,e-.15);if(g===3)o.ease=e+.15;
+  o.due=plus(now,o.ivl);return o;
+}
+function queue(cards,now,newLeft){
+  const seen=cards.filter(c=>c.reps),due=seen.filter(c=>c.due<=now).sort((a,b)=>a.due-b.due);
+  const fresh=cards.filter(c=>!c.reps).sort((a,b)=>(a.order??1e15)-(b.order??1e15)||(a.created||0)-(b.created||0)).slice(0,Math.max(0,newLeft));
+  const soon=seen.filter(c=>c.due>now&&c.ivl<1).sort((a,b)=>a.due-b.due);
+  return [...due,...fresh,...soon];
+}
+/*END*/
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LV=['A1','A2','B1','B2','C1','C2'],LN={A1:'Iniciante',A2:'Básico',B1:'Intermediário',B2:'Intermediário avançado',C1:'Avançado',C2:'Proficiente'};
+const TRAIL={A1:['Eu e as pessoas','Casa e objetos','Comida e compras','Rotina e horas','Lugares e direções'],A2:['Trabalho e colegas','Viagem e transporte','O que aconteceu ontem','Planos e convites','Saúde e corpo'],B1:['Falar de experiência','Explicar um problema','Opiniões e motivos','Reuniões e e-mails','Tecnologia no dia a dia'],B2:['Negociar e convencer','Apresentar um projeto','Phrasal verbs úteis','Hipóteses e condições','Incidentes e riscos'],C1:['Nuance e ênfase','Liderança e feedback','Debate e argumentação','Escrita formal','Expressões idiomáticas'],C2:['Ironia e subtexto','Retórica','Vocabulário raro','Estilo e registro','Precisão técnica']};
+const THEMES=['Entrevista de emprego','Daily e reuniões','Suporte e chamados','Infraestrutura e redes','Agentes de IA','E-mails de trabalho','Conversa do dia a dia','Phrasal verbs','Sons difíceis para brasileiros','Viagem','Restaurante e compras','Morar no exterior'];
+const OLD={entrevista:'Entrevista',trabalho:'Meu trabalho',leitura:'Palavras dos textos',claude:'Pedidos ao Claude',manual:'Meus cartões',reforco:'Reforço dos meus erros'};
+const BANK=[['She ___ from Brazil.','is','are','am'],['I ___ coffee every morning.','drink','drinks','drinking'],['There ___ two books on the table.','are','is','be'],
+['Yesterday I ___ to the office by bus.','went','go','gone'],['This server is ___ than the old one.','faster','more fast','fastest'],['We ___ meet the client tomorrow.','are going to','going to','are go to'],
+['I ___ here since 2020.','have worked','work','am working'],['If it rains, we ___ at home.','will stay','would stay','stayed'],['She asked me where ___.','I lived','did I live','do I live'],
+['If I had known, I ___ you.','would have told','would tell','had told'],['The report ___ by the time you arrive.','will have been finished','will finish','has finished'],['He is used to ___ under pressure.','working','work','worked'],
+['Not only ___ late, but he also forgot the files.','was he','he was','he is'],["I'd rather you ___ anyone yet.","didn't tell","don't tell","won't tell"],['The deal fell ___ at the last minute.','through','over','out'],
+['Little ___ that the system had already failed.','did they know','they knew','they did know'],['His answer was a thinly ___ threat.','veiled','covered','wrapped'],['___ it not for the backup, we would have lost everything.','Were','Had','Should']];
+let db,sample,dic,tts,uid,cards=[],texts=[],decks={},tries={},days={},coach=null,reads={},S={limit:10},loaded=false,cur=null,open=false,mode='rec',heard='',last=null,busy=false,recOn=false,recorder,stream,clips={},view='hoje',word='',micBad=false,chain=Promise.resolve(),timer,study='',only='',tid='',tlv='',T=null,working=false;
+try{mode=localStorage.mode||'rec';recOn=localStorage.recOn==='1'}catch{}
+const keep=(k,v)=>{try{localStorage[k]=v}catch{}};
+let mt;const say=(t,ms=6000)=>{$('msg').textContent=t;$('msg').hidden=!t;clearTimeout(mt);if(t&&ms)mt=setTimeout(()=>$('msg').hidden=true,ms)};
+const save=f=>chain=chain.then(f).catch(e=>say(e.code==='quota_exceeded'?'O espaço do app encheu. Apague cartões antigos.':'Não consegui salvar. Confira a internet e tente de novo.'));
+const saveS=()=>{const o={...S};save(()=>db.doc('settings/main').set(o))};
+const lvl=()=>LV.includes(S.level)?S.level:'A1',deckOf=c=>c.deck||c.tag||'manual';
+const nameOf=id=>{const m=/^([ABC][12])-([1-5])$/.exec(id);return decks[id]?.name||OLD[id]||(m?TRAIL[m[1]][m[2]-1]:'Baralho')};
+const pool=()=>cards.filter(c=>study?deckOf(c)===study:!decks[deckOf(c)]?.off);
+let extra=0;const newLeft=()=>S.limit+extra-(days[key(Date.now())]?.novo||0);
+const Q=()=>queue(pool(),Date.now(),newLeft());
+const aiErr=e=>e?.code==='no_key'?'Coloque sua chave de API em Ajustes para usar a IA.':e?.code==='bad_key'?'A chave de API não foi aceita. Confira em Ajustes.':e?.code==='rate_limited'?'Muitos pedidos seguidos. Tente daqui a pouco.':e?.code==='not_granted'?'A IA está desligada para este app. Libere em Permissões.':'A IA não respondeu agora. Tente de novo.';
+const who=()=>'O aluno é brasileiro e está no nível '+lvl()+' do quadro europeu.'+(S.goal?' Objetivo dele: '+JSON.stringify(S.goal)+'.':' Trabalha com TI.');
+
+/* áudio */
+async function speak(t,rate=1){
+  if(tts){try{await tts.speak(t,{rate,language:'en'});return}catch(e){if(!['not_granted','unavailable','upstream_error'].includes(e.code)){if(e.code==='rate_limited')say('Muitos áudios seguidos. Espere um pouco.');return}}}
+  if(self.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate;speechSynthesis.speak(u)}else say('Este navegador não tem voz em inglês.');
+}
+let au=null,auEnd=null;
+const stopClip=()=>{if(au){au.pause();au=null}auEnd?.();auEnd=null};
+const hush=()=>{stopClip();try{tts?.stop()}catch{}self.speechSynthesis?.cancel()};
+
+/* criar cartões */
+async function newCards(btn,ask,n,deck,name){
+  if(!sample){say('A IA não está disponível aqui.');return 0}if(working||!loaded)return 0;
+  working=true;const t=btn.textContent;btn.disabled=true;btn.textContent='Montando…';
+  try{const v=await sample.json(ask+'\n'+who()+' Use palavras frequentes desse nível e frases naturais, no máximo '+({A1:7,A2:10,B1:14}[lvl()]||18)+' palavras. Responda só com um array JSON de '+n+' objetos {"en":"frase em inglês","pt":"tradução natural em português do Brasil","note":"dica curta em português sobre a palavra ou som difícil"}. Não repita estas: '+JSON.stringify(cards.slice(-120).map(c=>c.en)),{cache:false});
+    const have=new Set(cards.map(c=>words(c.en).join(' ')));
+    const ok=(Array.isArray(v)?v:[v]).filter(c=>c&&c.en&&c.pt&&!have.has(words(c.en).join(' '))).slice(0,n);if(!ok.length)throw{};
+    if(name&&!decks[deck])await db.doc('decks/'+deck).set({name:name.slice(0,60),level:lvl(),created:Date.now()});
+    await addCards(ok,deck);return ok.length}
+  catch(e){say(aiErr(e));return 0}finally{working=false;btn.disabled=false;btn.textContent=t}
+}
+async function addCards(list,deck){const now=Date.now();for(const[i,c]of list.entries())await db.collection('cards').add({en:String(c.en).slice(0,300),pt:String(c.pt).slice(0,300),note:String(c.note||'').slice(0,300),deck,created:now+i,reps:0})}
+const go=(v,d)=>{if(d!==undefined){study=d;cur=null;last=null}location.hash===`#${v}`?route():location.hash=v};
+
+/* trilha */
+const group=id=>{const l=cards.filter(c=>deckOf(c)===id),k=l.filter(c=>c.reps&&c.ivl>=3).length;return{n:l.length,k,pc:l.length?Math.round(100*k/l.length):0,done:l.length>=8&&k/l.length>=.8}};
+const trail=L=>TRAIL[L].map((name,i)=>({id:L+'-'+(i+1),name,...group(L+'-'+(i+1))}));
+const isOpen=(L,g,i)=>LV.indexOf(L)<=LV.indexOf(lvl())&&(i===0||g[i-1].done||g[i].n>0||L!==lvl());
+const nowGroup=()=>{const g=trail(lvl());return g.find(x=>!x.done)};
+async function startGroup(id,btn){const L=id.slice(0,2);if(group(id).n)return go('revisar',id);
+  if(await newCards(btn,'Crie 12 cartões do grupo de vocabulário '+JSON.stringify(nameOf(id))+', nível '+L+', cada um ensinando uma palavra nova e muito usada desse grupo.',12,id,nameOf(id))){say('Grupo novo aberto: '+nameOf(id));go('revisar',id)}}
+
+/* hoje */
+function drawHoje(){
+  if(!loaded)return;const n=queue(cards.filter(c=>!decks[deckOf(c)]?.off),Date.now(),newLeft()).length,k=key(Date.now()),d=days[k]?.n||0;
+  $('due').textContent=n;$('dueT').textContent=n?(n===1?'cartão':'cartões')+' para hoje, cerca de '+Math.max(1,Math.ceil(n/2))+' min':d?'Tudo revisado. Bom trabalho.':'Nenhum cartão para agora';
+  $('go').textContent=n?(d?'Continuar revisão':'Começar revisão'):'Aprender palavras novas';
+  const g=nowGroup();
+  $('lvl').innerHTML=!S.level?'<p style="font-size:22px;font-weight:800;line-height:1.2">Descubra seu nível</p><p>Umas dez perguntas. O professor escolhe palavras e textos a partir do resultado.</p><button class="main" data-a="teste">Fazer o teste</button>':
+    `<div class="row"><b class="l">${lvl()}</b><span>${LN[lvl()]}</span></div>`+(g?`<p><b>${esc(g.name)}</b><br><span class="mut">${g.n?g.k+' de '+g.n+' fixados':'Próximo grupo da trilha'}</span></p><div class="track"><i style="width:${g.pc}%"></i></div><button style="margin-top:14px" data-a="grupo">${g.n?'Estudar este grupo':'Abrir grupo'}</button>`:lvl()==='C2'?'<p>Você completou a trilha inteira.</p>':'<p>Você completou a trilha deste nível.</p><button class="main" data-a="subir">Subir para '+LV[LV.indexOf(lvl())+1]+'</button>');
+  const fal=Object.values(tries).flat().filter(t=>key(t.at)===k).length,lid=texts.filter(t=>t.read&&key(t.read)===k).length;
+  $('steps').innerHTML=[['revisar','Revisar',d?d+(d===1?' cartão feito':' cartões feitos'):'Ainda não começou'],['revisar','Falar',fal?fal+(fal===1?' frase falada':' frases faladas'):'Fale pelo menos uma frase'],['ler','Ler',lid?lid+(lid===1?' texto lido':' textos lidos'):'Leia um texto curto']].map(([h,t,s])=>`<a class="box" href="#${h}"><b>${t}</b><span class="mut">${s}</span></a>`).join('');
+  $('coach').textContent=coach?.msg||'Depois da revisão, eu olho o que você errou e coloco cartões de reforço no baralho.';$('cbtn').hidden=!sample;
+}
+$('go').onclick=()=>{if(+$('due').textContent)return go('revisar','');const g=nowGroup();if(!S.level)return go('teste');g&&!g.n?startGroup(g.id,$('go')):go('baralho')};
+$('lvl').onclick=e=>{const a=e.target.dataset.a;if(a==='teste')startTest();if(a==='grupo')startGroup(nowGroup().id,e.target);if(a==='subir'){S.level=LV[LV.indexOf(lvl())+1];tlv='';saveS();say('Agora você está no '+S.level+'. Os próximos cartões e textos já vêm nesse nível.');drawHoje()}};
+async function teach(btn,auto){
+  const er=cards.filter(c=>tries[c.id]?.at(-1)?.score<100).map(c=>({certo:c.en,ouvido:tries[c.id].at(-1).heard})).slice(-12),hd=cards.filter(c=>c.lapses||c.reps&&c.ease<2.3).map(c=>c.en).slice(0,10);
+  if(!er.length&&!hd.length){if(!auto)say('Ainda não tenho erros seus para analisar. Fale algumas frases primeiro.');return}
+  if(!sample||working)return;working=true;btn.disabled=true;$('coach').textContent='Analisando suas tentativas…';
+  try{const v=await sample.json('Você é o professor de inglês do aluno. '+who()+' Falas recentes, com a frase certa e o que o reconhecimento de voz ouviu (pode ter falhas do próprio reconhecimento): '+JSON.stringify(er)+'. Cartões que ele erra: '+JSON.stringify(hd)+'. Responda só com JSON {"msg":"até 45 palavras em português, direto e gentil: o padrão de erro mais importante e o que treinar","cards":[4 objetos {"en","pt","note"} com frases novas e curtas que treinam exatamente esses erros]}',{cache:false});
+    const l=(Array.isArray(v?.cards)?v.cards:[]).filter(c=>c&&c.en&&c.pt).slice(0,4);await addCards(l,'reforco');coach={msg:String(v.msg||'').slice(0,600),day:key(Date.now())};const o={...coach};save(()=>db.doc('settings/coach').set(o));say(l.length===1?'1 cartão de reforço entrou no baralho.':l.length+' cartões de reforço entraram no baralho.')}
+  catch(e){if(!auto)say(aiErr(e))}finally{working=false;btn.disabled=false;draw();$('coach').textContent=coach?.msg||'Depois da revisão, eu olho o que você errou e coloco cartões de reforço no baralho.'}
+}
+$('cbtn').onclick=()=>teach($('cbtn'));
+
+/* revisar */
+function pickNext(){const q=Q();const c=q.find(x=>x.id!==last?.id)||q[0];cur=c?c.id:null;open=false;heard='';$('why').hidden=true}
+const card=()=>cards.find(c=>c.id===cur);
+const gap=(c,g)=>{const n=next(c,g,Date.now());return n.ivl?n.ivl===1?'1 dia':n.ivl+' dias':g?'10 min':'1 min'};
+const ids=()=>[...new Set(cards.map(deckOf))];
+function drawSel(){const o='<option value="">Todos os baralhos</option>'+ids().map(i=>`<option value="${esc(i)}">${esc(nameOf(i))}</option>`).join('');if($('sd')._h!==o){$('sd').innerHTML=o;$('sd')._h=o}$('sd').value=study}
+$('sd').onchange=()=>{study=$('sd').value;cur=null;drawCard()};
+function drawCard(){
+  if(!loaded)return;drawSel();if(!cur||!card())pickNext();
+  const c=card(),novo=c&&!c.reps,rep=mode==='rep'||novo,see=open||rep,q=Q(),done=days[key(Date.now())]?.n||0;
+  $('mRec').setAttribute('aria-pressed',mode!=='rep');$('mRep').setAttribute('aria-pressed',mode==='rep');
+  $('left').textContent=q.length?done+' feitos hoje, '+q.length+(q.length===1?' restante':' restantes'):done+' feitos hoje';$('prog').style.width=(q.length||done?100*done/(done+q.length):0)+'%';
+  $('undo').disabled=!last;$('acts').hidden=!c;$('grades').hidden=!c||!open;$('kind').hidden=!c;const wait=!c&&pool().some(x=>!x.reps);$('more').hidden=!!c||!wait&&(!study||!sample);if(!working)$('more').textContent=wait?'Ver mais 10 novos hoje':'Montar mais cartões';
+  if(!c){$('pt').textContent='';$('en').textContent=cards.length?'Acabou por agora.':'Seu baralho está vazio.';$('note').textContent=cards.length?(newLeft()<=0?'Você já viu os cartões novos de hoje. Dá para aumentar em Ajustes, ou praticar em Ler.':'Os cartões voltam no dia certo. Aproveite para ler um texto.'):'Abra o primeiro grupo da trilha em Baralhos.';$('res').hidden=$('why').hidden=true;return}
+  $('kind').textContent=nameOf(deckOf(c))+(novo?' · novo, ouça e repita':'');$('pt').textContent=c.pt;$('note').textContent=open||novo?c.note||'':'';
+  const cmp=heard?compare(c.en,heard):null;
+  if(see){let n=0;$('en').innerHTML=c.en.split(/\s+/).map(w=>{const k=words(w).length;const bad=cmp&&k&&cmp.ok.slice(n,n+k).includes(false);n+=k;return bad?`<span class="bad">${esc(w)}</span>`:esc(w)}).join(' ')}
+  else $('en').textContent='Como se diz em inglês?';
+  $('res').hidden=!heard;if(cmp)$('heard').textContent='Ouvi: “'+heard+'” · '+(cmp.score===100?'todas as palavras certas':cmp.score+'% de acerto');
+  $('show').hidden=open;$('show').textContent=rep?'Dar nota':'Mostrar resposta';$('play').hidden=$('slow').hidden=!see;$('talk').hidden=!dic;
+  $('ask').hidden=!(sample&&cmp&&cmp.score<100);$('mine').hidden=!clips[c.id]?.length;
+  if(open)$('grades').innerHTML=['Errei','Difícil','Bom','Fácil'].map((t,g)=>`<button data-g="${g}"${g===2?' class="main"':''}>${t}<span>${gap(c,g)}</span></button>`).join('');
+  $('enrec').hidden=recOn||!dic||micBad||!uid;
+}
+function grade(g){
+  const c=card();if(!c||!open||busy)return;hush();
+  const now=Date.now(),k=key(now),old={reps:c.reps||0,lapses:c.lapses||0,ease:c.ease||2.5,ivl:c.ivl||0,due:c.due||0,last:c.last||0},n=next(c,g,now),d=days[k]||{n:0,again:0,novo:0};
+  last={id:c.id,old,k,day:{...d}};Object.assign(c,n);days[k]={n:d.n+1,again:d.again+(g?0:1),novo:d.novo+(old.reps?0:1)};
+  const D={...days[k]};save(()=>db.doc('cards/'+c.id).update(n));save(()=>db.doc('days/'+k).set(D));
+  pickNext();drawCard();if(!cur&&D.n>=5&&coach?.day!==k)teach($('cbtn'),true);
+}
+function undo(){if(!last)return;const l=last,c=cards.find(x=>x.id===l.id);last=null;if(!c)return;Object.assign(c,l.old);days[l.k]=l.day;save(()=>db.doc('cards/'+l.id).update(l.old));save(()=>db.doc('days/'+l.k).set(l.day));cur=l.id;open=true;heard='';drawCard()}
+$('grades').onclick=e=>{const b=e.target.closest('button');if(b)grade(+b.dataset.g)};
+$('undo').onclick=undo;$('show').onclick=()=>{open=true;drawCard()};
+$('play').onclick=()=>speak(card().en);$('slow').onclick=()=>speak(card().en,.75);
+$('more').onclick=async()=>{if(pool().some(x=>!x.reps)){extra+=10-Math.min(0,newLeft());return drawCard()}if(await newCards($('more'),'Crie mais 8 cartões para o baralho '+JSON.stringify(nameOf(study))+', um pouco mais difíceis que os atuais.',8,study))drawCard()};
+const setMode=m=>{mode=m;keep('mode',m);drawCard()};$('mRec').onclick=()=>setMode('rec');$('mRep').onclick=()=>setMode('rep');
+
+/* ouvir a fala */
+let parts='',partial='',sink=null,chunks=[];
+const arm=ms=>{clearTimeout(timer);timer=setTimeout(()=>dic.stop().catch(()=>{}),ms)};
+const btnTxt=(t,l)=>{sink.btn.textContent=t;sink.btn.classList.toggle('live',!!l)};
+function listen(o){
+  if(busy){dic.stop().catch(()=>{});return}
+  hush();busy=true;parts=partial='';sink=o;sink.idle=o.btn.textContent;
+  btnTxt('Abrindo o microfone…');const p=dic.start({language:'en',...(self.claude?.local?.rec?{record:!!(o.rec&&recOn)}:{})});
+  p.then(()=>{arm(o.quiet*6);o.t0=Date.now();if(o.rec&&recOn)startRec(o.bits)}).catch(e=>{clearTimeout(timer);busy=false;btnTxt(sink.idle);
+    say(e.code==='not_granted'?'O microfone está bloqueado. Libere em Permissões do app.':e.code==='rate_limited'?'Muitas tentativas seguidas. Espere um pouco.':e.code==='dismissed'||e.code==='stopped'?'':'Não consegui ouvir agora. Você ainda pode continuar sem falar.')});
+}
+const now2=()=>(parts+' '+partial).trim();
+function wireDic(){
+  dic.onPartial(({text})=>{if(!sink)return;partial=text;if(text)arm(sink.quiet);sink.live(now2())});
+  dic.onFinal(({text})=>{if(!sink)return;parts+=text;partial='';arm(sink.quiet);sink.live(now2())});
+  dic.onState(({state})=>{if(!sink)return;
+    if(state==='listening')btnTxt(sink.stop||'Parar de ouvir',1);if(state==='finishing')btnTxt('Conferindo…');
+    if(state==='idle'){clearTimeout(timer);btnTxt(sink.idle);if(busy){busy=false;sink.done(now2())}}});
+}
+$('talk').onclick=()=>{const c=card();if(!c)return;if(!busy){heard='';$('why').hidden=true}
+  listen({btn:$('talk'),quiet:2300,rec:true,live:t=>{$('res').hidden=false;$('heard').textContent='Ouvindo: '+t},done:t=>finish(c.id,t)})};
+async function finish(id,said){
+  const clip=await stopRec();
+  if(!said){say('Não ouvi nada. Tente de novo, mais perto do microfone.');$('res').hidden=true;return}
+  const c=cards.find(x=>x.id===id);if(!c)return;
+  const s=compare(c.en,said).score,at=Date.now(),list=[...(tries[id]||[]),{at,heard:said.slice(0,400),score:s}];
+  const kept=list.length>20?[list[0],...list.slice(-19)]:list;tries[id]=kept;save(()=>db.doc('attempts/'+id).set({en:c.en,list:kept}));
+  if(clip&&uid){let cs=await getClips(id);cs=[...cs,{at,score:s,...clip}];while(cs.length>5||(cs.length>2&&JSON.stringify(cs).length>(self.claude?.local?3e6:220000)))cs.splice(1,1);
+    if(JSON.stringify(cs).length<(self.claude?.local?3e6:250000)){clips[id]=cs;save(()=>db.doc('data/users/'+uid+'/'+id).set({clips:cs}))}}
+  if(cur===id){heard=said;open=true;drawCard()}
+}
+async function startRec(bits=24000){if(self.claude?.local?.app)return;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!busy){stream.getTracks().forEach(t=>t.stop());return}
+    chunks=[];recorder=new MediaRecorder(stream,{audioBitsPerSecond:bits});recorder.ondataavailable=e=>chunks.push(e.data);recorder.start()}
+  catch{recorder=null;recOn=false;keep('recOn','0');micBad=true;drawVoz()}
+}
+const stopRec=()=>new Promise(r=>{
+  const nat=self.claude?.local;if(nat?.app)return r(recOn&&nat.rec?nat.rec.take():null);const m=recorder;recorder=null;if(!m||m.state==='inactive')return r(null);
+  m.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const f=new FileReader();f.onload=()=>r({mime:m.mimeType,b64:String(f.result).split(',').pop()});f.onerror=()=>r(null);f.readAsDataURL(new Blob(chunks,{type:m.mimeType}))};m.stop()});
+async function getClips(id){if(clips[id])return clips[id];if(!uid)return[];try{const s=await db.doc('data/users/'+uid+'/'+id).get();return clips[id]=s.exists?[...s.data().clips]:[]}catch{return[]}}
+// o próprio botão que toca vira "Parar"
+function playClip(c,btn){hush();const bin=atob(c.b64),a=new Uint8Array(bin.length);for(let i=0;i<a.length;i++)a[i]=bin.charCodeAt(i);
+  const u=URL.createObjectURL(new Blob([a],{type:c.mime})),t=btn.textContent,me=au=new Audio(u);btn.textContent='Parar';btn.classList.add('live');btn._on=true;
+  auEnd=()=>{URL.revokeObjectURL(u);btn.textContent=t;btn.classList.remove('live');btn._on=false};
+  me.onended=()=>{if(au===me)stopClip()};me.play().catch(()=>{if(au===me){stopClip();say('Não consegui tocar essa gravação.')}})}
+$('mine').onclick=()=>$('mine')._on?stopClip():playClip(clips[cur].at(-1),$('mine'));
+$('enrec').onclick=$('enrec2').onclick=async()=>{if(busy)return;keep('recOn','1');if(self.claude?.local?.rec){recOn=true;say('Pronto. Cada frase falada agora fica guardada só neste celular.');drawCard();drawVoz();return}
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());recOn=true;say('Pronto. Cada frase falada agora fica guardada só para você.')}
+  catch{say('Se você acabou de permitir, a página recarrega e já grava. Senão, a gravação não está disponível aqui.')}drawCard();drawVoz()};
+function drawVoz(){$('enrec2').hidden=recOn||!dic||micBad||!uid;$('aloud').hidden=!dic;$('rno').hidden=!!dic;$('voz').textContent=!dic?'Aqui não dá para ouvir você falar. Abra este app no Chrome do computador para usar o microfone. A revisão e o áudio funcionam normalmente.':recOn?'Sua voz fica guardada: a primeira gravação e as quatro mais recentes de cada frase.':micBad?'A gravação não está disponível neste navegador, mas a correção das palavras funciona.':''}
+$('ask').onclick=async()=>{
+  const c=card(),id=c.id,ctl=$('ask');ctl.disabled=true;$('why').hidden=false;$('why').textContent='Pensando…';
+  try{const r=await sample('Você é professor de inglês. '+who()+' Frase certa: '+JSON.stringify(c.en)+'. O reconhecimento de voz ouviu: '+JSON.stringify(heard)+'. Em português, em até 70 palavras e sem markdown: explique o erro mais importante, dê uma dica prática de pronúncia ou gramática e um trecho curto para ele repetir. Se a diferença puder ser só falha do reconhecimento, diga isso.',{onText:({text})=>{if(cur===id)$('why').textContent=text}});if(cur===id)$('why').textContent=r.text}
+  catch(e){if(cur===id)$('why').textContent=aiErr(e)}ctl.disabled=false;
+};
+
+/* leitura */
+const text=()=>texts.find(t=>t.id===tid);
+function drawLer(){const t=text();$('lib').hidden=!!t;$('reader').hidden=!t;if(t)return;$('tgen').hidden=!sample;
+  $('tlist').innerHTML=LV.map(L=>{const l=texts.filter(x=>(x.level||'B1')===L).sort((a,b)=>(b.created||0)-(a.created||0));return l.length?[L,l]:null}).filter(Boolean).sort((a,b)=>(b[0]===lvl())-(a[0]===lvl())).map(([L,l])=>`<h3>${L}, ${LN[L].toLowerCase()}${L===lvl()&&S.level?' · seu nível':''}</h3><div class="grid">${l.map(x=>`<div class="box"><b>${esc(x.title)}</b><span class="mut small">${words(x.body).length} palavras${x.read?' · lido':''}</span><div class="row"><button data-t="${esc(x.id)}"${x.read?'':' class="main"'}>${x.read?'Ler de novo':'Ler'}</button></div></div>`).join('')}</div>`).join('')||'<p>Nenhum texto ainda.</p>'}
+function openText(id){tid=id;word='';const t=text();drawLer();if(!t)return;$('tword').hidden=true;$('tt').textContent=t.title;$('tm').textContent=(t.level||'B1')+' · '+words(t.body).length+' palavras';
+  drawBody(t);
+  const qs=Array.isArray(t.questions)?t.questions:[];$('quiz').innerHTML=qs.length?'<h3>Você entendeu?</h3>'+qs.map((q,i)=>`<fieldset class="q"><b>${esc(q.q)}</b>${(q.options||[]).map((o,j)=>`<button data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</fieldset>`).join(''):'';scrollTo(0,0)}
+$('tlist').onclick=e=>{const b=e.target.closest('button');if(b)openText(b.dataset.t)};$('back').onclick=()=>{hush();tid='';drawLer()};
+$('quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=+text().questions[b.dataset.q].answer;b.parentElement.querySelectorAll('button').forEach((x,i)=>{x.disabled=true;if(i===a)x.classList.add('yes');else if(x===b)x.classList.add('no')});b.parentElement.dataset.ok=+(+b.dataset.o===a)};
+$('read').onclick=()=>{const id=tid,at=Date.now();hush();save(()=>db.doc('texts/'+id).update({read:at}));const f=[...document.querySelectorAll('#quiz .q')],r=f.filter(x=>x.dataset.ok==='1').length;say(f.some(x=>x.dataset.ok)?'Leitura registrada. Você acertou '+r+' de '+f.length+'.':'Leitura registrada.');tid='';drawLer();scrollTo(0,0)};
+$('tgen').onsubmit=async e=>{e.preventDefault();if(working||!sample)return;const b=$('tbtn');working=true;b.disabled=true;b.textContent='Escrevendo…';const L=lvl(),n={A1:60,A2:90,B1:140,B2:200,C1:260,C2:300}[L],topic=$('ttopic').value.trim();
+  try{const known=cards.filter(c=>c.reps).slice(-25).map(c=>c.en);
+    const v=await sample.json('Escreva um texto original de leitura em inglês, nível '+L+', com cerca de '+n+' palavras, parágrafos separados por \\n\\n. '+(topic?'Tema: '+JSON.stringify(topic)+'.':'Escolha um tema interessante ligado ao objetivo do aluno, diferente destes: '+JSON.stringify(texts.map(t=>t.title))+'.')+' '+who()+' Cerca de 95% das palavras devem ser do nível dele ou mais fáceis, com algumas novas que dê para entender pelo contexto. Quando couber, reaproveite palavras destas frases que ele estuda: '+JSON.stringify(known)+'. Responda só com JSON {"title":"...","body":"...","questions":[3 objetos {"q":"pergunta'+(L[0]==='A'?' em português':' em inglês')+'","options":["","",""],"answer":índice da certa, de 0 a 2}]}',{cache:false,modelTier:'default'});
+    if(!v?.title||!v?.body)throw{};const qs=(Array.isArray(v.questions)?v.questions:[]).filter(q=>q&&q.q&&Array.isArray(q.options)&&q.options[+q.answer]!==undefined).slice(0,4).map(q=>({q:String(q.q),options:q.options.map(String),answer:+q.answer}));
+    const id='t'+Date.now(),doc={title:String(v.title).slice(0,120),body:String(v.body).slice(0,9000),level:L,questions:qs,created:Date.now()};await db.doc('texts/'+id).set(doc);if(!texts.some(t=>t.id===id))texts.push({id,...doc});$('ttopic').value='';if(view==='ler')openText(id)}
+  catch(e){say(aiErr(e))}finally{working=false;b.disabled=false;b.textContent='Criar texto no meu nível'}};
+const readAll=async r=>{if(busy)return;const ps=text().body.split(/\n+/).filter(Boolean);
+  if(tts){try{await tts.speak(ps.map(p=>({text:p,language:'en',rate:r})));return}catch(e){if(!['not_granted','unavailable'].includes(e.code))return}}
+  if(self.speechSynthesis){speechSynthesis.cancel();for(const p of ps){const u=new SpeechSynthesisUtterance(p);u.lang='en-US';u.rate=r;speechSynthesis.speak(u)}}else say('Este navegador não tem voz em inglês.')};
+$('tplay').onclick=()=>readAll(1);$('tslow').onclick=()=>readAll(.75);$('tstop').onclick=hush;
+$('text').onclick=e=>{const b=e.target.closest('b');if(!b||busy)return;$('text').querySelector('.on')?.classList.remove('on');b.classList.add('on');word=b.textContent;speak(word,.85);$('tword').hidden=!sample;$('tword').textContent='Criar cartão de “'+word+'”'};
+$('tword').onclick=async()=>{const w=word;if(await newCards($('tword'),'Crie 1 cartão para a palavra '+JSON.stringify(w)+' no sentido usado neste trecho: '+JSON.stringify(text().body.split(/\n+/).find(p=>p.includes(w))||'')+' A frase deve ser curta e usar a palavra.',1,'leitura'))say('Cartão de “'+w+'” criado.')};
+
+/* leitura em voz alta */
+const WORD=/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+let toks=[],rlast=null;
+// nomes próprios não contam contra a nota: o reconhecimento escreve cada um de um jeito
+function tokens(body){const l=[...body.matchAll(WORD)].map(m=>({w:m[0],i:m.index,k:words(m[0]).length})),low=new Set(l.filter(t=>/^\p{Ll}/u.test(t.w)).map(t=>t.w.toLowerCase()));
+  const names=new Set(l.filter(t=>/^\p{Lu}\p{Ll}/u.test(t.w)&&!low.has(t.w.toLowerCase())&&/[\p{L},] $/u.test(body.slice(0,t.i))).map(t=>t.w));return l.map(t=>({...t,name:names.has(t.w)}))}
+function drawBody(t){toks=tokens(t.body);let o='',p=0;toks.forEach((x,n)=>{o+=esc(t.body.slice(p,x.i))+`<b data-n="${n}">${esc(x.w)}</b>`;p=x.i+x.w.length});$('text').innerHTML=o+esc(t.body.slice(p));$('rres').hidden=true;$('rst').textContent='';rlast=null}
+function judge(l,said){
+  const c=compare(l.map(t=>t.w).join(' '),said),b=words(said),a=l.flatMap(t=>words(t.w));let n=0;
+  const ok=l.map(t=>{const v=!c.ok.slice(n,n+t.k).includes(false);n+=t.k;return v}),end=ok.lastIndexOf(true)+1;
+  const near=[];let j=0,g=0;for(let i=0;i<a.length;i++)if(c.ok[i]){const s=b.indexOf(a[i],j);const x=b.slice(j,s).join(' ');for(let q=g;q<i;q++)near[q]=x;j=s+1;g=i+1}
+  n=0;const miss=[];l.forEach((t,i)=>{if(i<end&&!ok[i]&&!t.name)miss.push({n:i,w:t.w,got:(near[n]||'').split(' ').slice(0,4).join(' ')});n+=t.k});
+  const base=l.slice(0,end).filter((t,i)=>ok[i]||!t.name).length;
+  return{ok,end,miss,score:base?Math.round(100*(base-miss.length)/base):0,cover:Math.round(100*end/l.length)}}
+const paint=(j,fim)=>$('text').querySelectorAll('b').forEach((b,i)=>{b.classList.toggle('hit',!fim&&j.ok[i]);b.classList.remove('on');b.classList.toggle('miss',!!fim&&j.miss.some(m=>m.n===i))});
+$('aloud').onclick=()=>{const t=text();if(!t)return;const l=toks;let at=0;
+  if(!busy){$('rres').hidden=$('tword').hidden=true;paint({ok:[],miss:[]});$('rst').textContent='Comece quando o botão ficar vermelho.'}
+  listen({btn:$('aloud'),quiet:9000,rec:true,bits:16000,stop:'Terminei',live:x=>{if(tid!==t.id)return;at=Date.now();const j=judge(l,x);paint(j);$('rst').textContent=j.cover+'% lido'},done:function(x){finishRead(t,l,x,at-this.t0)}})};
+async function finishRead(t,l,said,ms){
+  const clip=await stopRec();if(tid===t.id)$('rst').textContent='';
+  if(words(said).length<3){if(tid===t.id){say('Não ouvi a leitura. Tente de novo, mais perto do microfone.');paint({ok:[],miss:[]})}return}
+  const j=judge(l,said),wpm=ms>3000?Math.round(words(said).length/(ms/6e4)):0,r={at:Date.now(),score:j.score,cover:j.cover,wpm,miss:j.miss.slice(0,60).map(m=>m.w),heard:said.slice(0,3000)};
+  const full=j.cover>=60,old=reads[t.id]||[],list=[...old,r],kept=list.length>15?[list[0],...list.slice(-14)]:list;if(full){reads[t.id]=kept;save(()=>db.doc('readings/'+t.id).set({title:t.title,list:kept}))}
+  if(full&&clip&&uid)save(async()=>{const f=await loadRead(t.id,'first');if(!f)await saveRead(t.id,'first',clip);await saveRead(t.id,'last',clip)});
+  if(tid!==t.id)return;rlast={id:t.id,j,said,clip};paint(j,true);
+  const pv=full?old.at(-1):null;$('rnum').innerHTML=[[j.score+'%','das palavras entendidas'],...(wpm?[[wpm,'palavras por minuto']]:[]),...(j.cover<95?[[j.cover+'%','do texto lido']]:[])].map(([n,x])=>`<div><b>${n}</b>${x}</div>`).join('');
+  $('rmsg').textContent=(!full?'Leia até o fim para esta nota entrar na sua evolução. ':pv?j.score>pv.score?'Você subiu '+(j.score-pv.score)+(j.score-pv.score===1?' ponto':' pontos')+' desde a última vez. ':j.score<pv.score?'Da última vez foi '+pv.score+'%. ':'Mesma nota da última vez. ':'')+(j.miss.length?'Toque numa palavra para ouvir como se diz:':'Todas as palavras foram entendidas.');
+  $('rmiss').innerHTML=j.miss.slice(0,40).map(m=>`<button data-w="${esc(m.w)}"><b>${esc(m.w)}</b>${m.got?' · ouvi “'+esc(m.got)+'”':''}</button>`).join('');
+  $('rplay').hidden=!clip;$('rfirst').hidden=!(clip&&old.length);$('rask').hidden=$('rcards').hidden=!sample||!j.miss.length;$('rwhy').hidden=true;$('rres').hidden=false;$('rres').scrollIntoView({block:'center'});
+}
+// o áudio de um texto não cabe num documento só, então vai em partes
+const rp=(id,k,i)=>db.doc('data/users/'+uid+'/read-'+id+'-'+k+'-'+i);
+async function saveRead(id,k,c){const n=Math.ceil(c.b64.length/2e5);if(n>(self.claude?.local?60:12))return;const o=await rp(id,k,0).get(),on=o.exists?o.data().n:0;for(let i=n-1;i>=0;i--)await rp(id,k,i).set({n,mime:c.mime,b64:c.b64.slice(i*2e5,(i+1)*2e5)});for(let i=n;i<on;i++)await rp(id,k,i).delete()}
+async function loadRead(id,k){if(!uid)return null;const a=await rp(id,k,0).get();if(!a.exists)return null;const h=a.data();let s=h.b64;for(let i=1;i<h.n;i++){const d=await rp(id,k,i).get();if(!d.exists)return null;s+=d.data().b64}return{mime:h.mime,b64:s}}
+const hear=async(id,k,b)=>{if(b._on)return stopClip();try{const c=await loadRead(id,k);c?playClip(c,b):say('Essa leitura foi feita sem gravação ligada.')}catch{say('Não consegui abrir a gravação.')}};
+$('rplay').onclick=()=>$('rplay')._on?stopClip():playClip(rlast.clip,$('rplay'));$('rfirst').onclick=()=>hear(rlast.id,'first',$('rfirst'));
+$('rmiss').onclick=e=>{const b=e.target.closest('button');if(b)speak(b.dataset.w,.8)};
+$('rask').onclick=async()=>{const x=rlast,b=$('rask');b.disabled=true;$('rwhy').hidden=false;$('rwhy').textContent='Pensando…';const put=t=>{if(rlast===x)$('rwhy').textContent=t};
+  try{put((await sample('Você é professor de inglês. '+who()+' Ele leu um texto em voz alta. Palavras que o reconhecimento de voz não entendeu e o que ouviu no lugar: '+JSON.stringify(x.j.miss.slice(0,30).map(m=>[m.w,m.got]))+'. Em português, até 110 palavras, sem markdown: diga quais sons se repetem nesses erros, explique como fazer o som principal com uma comparação simples para brasileiros e dê uma frase curta para treinar. Avise se alguma diferença parece só falha do reconhecimento.',{onText:({text})=>put(text)})).text)}catch(e){put(aiErr(e))}b.disabled=false};
+$('rcards').onclick=async()=>{const l=[...new Set(rlast.j.miss.map(m=>m.w.toLowerCase()))].sort((a,b)=>b.length-a.length).slice(0,6),n=await newCards($('rcards'),'Crie '+l.length+' cartões, um para cada palavra que ele não pronunciou bem: '+JSON.stringify(l)+'. Cada frase é curta e usa a palavra. Na dica, explique a pronúncia com sons do português.',l.length,'leitura');if(n)say(n===1?'1 cartão entrou no baralho.':n+' cartões entraram no baralho.')};
+function drawReads(){const l=Object.entries(reads).filter(([id,x])=>x.length&&texts.some(t=>t.id===id)).sort((a,b)=>b[1].at(-1).at-a[1].at(-1).at),row=(n,r)=>`<div class="bar"><span>${n}</span><i style="width:${Math.max(2,+r.score||0)}%"></i><span>${+r.score||0}%</span></div>`;
+  $('evr').innerHTML=l.map(([id,x])=>`<div class="ev"><b>${esc(texts.find(t=>t.id===id).title)}</b>${row('Primeira',x[0])}${row('Última',x.at(-1))}<p class="mut small">${x.length===1?'1 leitura':x.length+' leituras'}${x.at(-1).wpm?', '+(+x.at(-1).wpm)+' palavras por minuto na última':''}</p><div class="row"><button data-r="${esc(id)}" data-k="first">Ouvir a primeira</button><button data-r="${esc(id)}" data-k="last">Ouvir a última</button></div></div>`).join('')||'<p>Leia um texto em voz alta em Ler e sua evolução aparece aqui.</p>'}
+$('evr').onclick=e=>{const b=e.target.closest('button');if(b)hear(b.dataset.r,b.dataset.k,b)};
+
+/* baralhos */
+function drawDecks(){
+  if(!loaded)return;const L=tlv||lvl(),g=trail(L);$('tl').value=L;
+  $('trail').innerHTML=g.map((x,i)=>{const o=isOpen(L,g,i);return`<div class="box${o?'':' lock'}"><div><b>${esc(x.name)}</b><br><span class="mut small">${x.done?'Grupo fixado':x.n?x.k+' de '+x.n+' fixados':o?'12 palavras novas':'Abre quando o anterior estiver fixado'}</span></div>${o?`<button data-g="${x.id}"${x.done||x.n?'':' class="main"'}>${x.n?'Estudar':'Abrir grupo'}</button>`:''}${x.n?`<div class="track"><i style="width:${x.pc}%"></i></div>`:''}</div>`}).join('');
+  const now=Date.now();$('mydecks').innerHTML=ids().map(id=>{const l=cards.filter(c=>deckOf(c)===id),d=l.filter(c=>c.reps&&c.due<=now).length,n=l.filter(c=>!c.reps).length,off=decks[id]?.off;return`<div class="box"><b>${esc(nameOf(id))}</b><span class="mut small">${l.length} ${l.length===1?'cartão':'cartões'} · ${off?'pausado':d+' para rever · '+n+(n===1?' novo':' novos')}</span><div class="row"><button class="main" data-s="${esc(id)}">Estudar</button><button data-v="${esc(id)}">Cartões</button><button class="ghost" data-o="${esc(id)}">${off?'Retomar':'Pausar'}</button></div></div>`}).join('')||'<p>Nenhum baralho ainda.</p>';
+  drawList();
+}
+$('trail').onclick=e=>{const b=e.target.closest('button');if(b)startGroup(b.dataset.g,b)};
+$('tl').onchange=()=>{tlv=$('tl').value;drawDecks()};
+$('mydecks').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.s)go('revisar',d.s);if(d.v){only=d.v;drawList();$('lh').scrollIntoView()}if(d.o){const o={name:nameOf(d.o),...decks[d.o],off:!decks[d.o]?.off};decks={...decks,[d.o]:o};save(()=>db.doc('decks/'+d.o).set(o));cur=null;drawDecks()}};
+$('themes').innerHTML=THEMES.map(t=>`<button data-t="${t}">${t}</button>`).join('');
+const slug=s=>'t-'+(s.normalize('NFD').replace(/[^\w ]/g,'').trim().toLowerCase().replace(/\s+/g,'-').slice(0,50)||Date.now());
+async function build(btn,t){const n=await newCards(btn,'Crie 10 cartões para um baralho sobre '+JSON.stringify(t)+', do mais simples ao mais difícil.',10,slug(t),t);if(n){say('Baralho “'+t+'” com '+n+' cartões novos.');drawDecks()}return n}
+$('themes').onclick=e=>{const b=e.target.closest('button');if(b)build(b,b.dataset.t)};
+$('gen').onsubmit=async e=>{e.preventDefault();const t=$('topic').value.trim();if(!t)return $('topic').focus();if(await build($('gbtn'),t))$('topic').value=''};
+$('add').onsubmit=async e=>{e.preventDefault();if(!db)return;try{await addCards([{en:$('fen').value.trim(),pt:$('fpt').value.trim(),note:$('fnote').value.trim()}],'manual');e.target.reset();say('Cartão salvo.')}catch{say('Não consegui salvar. Tente de novo.')}};
+const when=c=>!c.reps?'novo':c.due<=Date.now()?'rever agora':c.ivl<1?'em minutos':'volta '+new Date(c.due).toLocaleDateString('pt-BR',{day:'numeric',month:'short'});
+let sure=null;
+function drawList(){const q=$('q').value.toLowerCase(),l=cards.filter(c=>(!only||deckOf(c)===only)&&(c.en+' '+c.pt).toLowerCase().includes(q)),m=l.slice(0,150);$('lh').textContent=only?nameOf(only):'Todos os cartões';
+  $('list').innerHTML=(only?'<div><button data-all="1">Ver todos os cartões</button></div>':'')+(m.map(c=>`<div><div><p><b>${esc(c.en)}</b></p><p class="small mut">${esc(c.pt)} · ${when(c)}</p></div><span class="row" style="flex:none"><button data-p="${esc(c.id)}">Ouvir</button><button class="ghost" data-d="${esc(c.id)}">${sure===c.id?'Confirmar':'Apagar'}</button></span></div>`).join('')||'<p>Nenhum cartão encontrado.</p>')+(l.length>150?'<p class="mut">Mostrando 150 de '+l.length+'. Use a busca para achar os outros.</p>':'')}
+$('q').oninput=drawList;
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all){only='';return drawList()}if(b.dataset.p)return speak(cards.find(c=>c.id===b.dataset.p).en);const id=b.dataset.d;if(sure!==id){sure=id;return drawList()}sure=null;save(()=>db.doc('cards/'+id).delete());save(()=>db.doc('attempts/'+id).delete());if(uid)save(()=>db.doc('data/users/'+uid+'/'+id).delete())};
+
+/* evolução */
+function drawEvo(){
+  const now=Date.now(),D=Array.from({length:14},(_,i)=>{const t=plus(now,i-13)+36e5;return{n:days[key(t)]?.n||0,d:new Date(t).getDate()}});
+  let st=0;for(let i=days[key(now)]?.n?0:1;days[key(plus(now,-i)+36e5)]?.n;i++)st++;
+  $('nums').innerHTML=[[cards.length,'cartões'],[cards.filter(c=>c.reps).length,'já vistos'],[cards.filter(c=>c.ivl>=21).length,'dominados (21 dias ou mais)'],[st,st===1?'dia seguido':'dias seguidos']].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join('');
+  const mx=Math.max(1,...D.map(d=>d.n));$('days').innerHTML=D.map(d=>`<div>${d.n||''}<i style="height:${d.n?Math.max(4,100*d.n/mx):2}px"></i>${d.d}</div>`).join('');
+  const l=cards.filter(c=>tries[c.id]?.length).sort((a,b)=>tries[b.id].at(-1).at-tries[a.id].at(-1).at).slice(0,30);
+  $('evs').innerHTML=l.map(c=>{const t=tries[c.id],row=(n,s)=>`<div class="bar"><span>${n}</span><i style="width:${Math.max(2,+s||0)}%"></i><span>${+s||0}%</span></div>`;return`<div class="ev"><b>${esc(c.en)}</b>${row('Primeira',t[0].score)}${row('Última',t.at(-1).score)}<div class="row" style="margin-top:8px"><button data-c="${esc(c.id)}" data-i="0">Ouvir a primeira</button><button data-c="${esc(c.id)}" data-i="-1">Ouvir a última</button></div></div>`}).join('')||'<p>Fale algumas frases em Revisar e sua evolução aparece aqui.</p>';
+}
+$('evs').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b._on)return stopClip();const c=(await getClips(b.dataset.c)).at(+b.dataset.i);c?playClip(c,b):say('Essa frase foi falada sem gravação ligada.')};
+
+
+function drawLadder(){const i=LV.indexOf(S.level);$('ladder').innerHTML=LV.map((l,j)=>`<div class="${j<i?'ok':j===i?'me':''}">${l}</div>`).join('');$('lnote').textContent=i<0?'Faça o teste de nível em Hoje para começar.':LN[S.level]+(S.why?'. '+S.why:'')}
+
+/* teste de nível: 3 perguntas por nível, para quando erra 2 */
+function startTest(){T={i:0,ok:0,log:[]};go('teste')}
+let opts=[];
+function drawTest(){if(!T)T={i:0,ok:0,log:[]};const fim=T.end;$('tq').hidden=!!fim;$('prod').hidden=!fim||!!T.res;$('tres').hidden=!T.res;$('tpb').style.width=(T.res?100:fim?90:T.i*5)+'%';$('ptalk').hidden=!dic;
+  if(T.res){$('tres').innerHTML=`<p style="font-size:84px;font-weight:800;line-height:1;margin-top:24px">${esc(T.res)}</p><p style="font-size:22px;font-weight:700">${LN[T.res]}</p><p>${esc(S.why||'')}</p><p>Você vai estudar nesse nível. Palavras e textos já se ajustam.</p><div class="row"><button class="main" data-a="1">Abrir minha trilha</button></div>`;return}
+  if(fim)return;const q=BANK[T.i];opts=[1,2,3].sort(()=>Math.random()-.5);$('tq').innerHTML=`<p style="font-size:28px;font-weight:800;line-height:1.25;margin-top:24px">${esc(q[0])}</p>`+opts.map(o=>`<button data-o="${o}">${esc(q[o])}</button>`).join('')+'<button class="ghost" data-o="0">Não sei</button>'}
+$('tq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.o==='1';T.log.push([BANK[T.i][0],r]);T.ok+=r;T.i++;
+  if(T.i%3===0){const L=T.i/3-1;if(T.ok<2||L===5)T.end=LV[L];else T.ok=0}drawTest()};
+const setLevel=(l,why)=>{S.level=l;S.why=why;tlv='';saveS();T.res=l;drawTest()};
+$('pskip').onclick=()=>setLevel(T.end,'Definido pelas perguntas de gramática e vocabulário.');
+$('ptalk').onclick=()=>{const b=busy?'':$('ptxt').value.trim();listen({btn:$('ptalk'),quiet:5000,live:t=>$('ptxt').value=(b+' '+t).trim(),done:t=>$('ptxt').value=(b+' '+t).trim()})};
+$('prod').onsubmit=async e=>{e.preventDefault();const t=$('ptxt').value.trim();if(!t||!sample)return $('pskip').click();const b=$('pgo');b.disabled=true;b.textContent='Avaliando…';
+  try{const i=LV.indexOf(T.end),v=await sample.json('Avalie o nível de inglês de um brasileiro pelo quadro europeu. Num teste de múltipla escolha, o nível em que ele começou a errar foi '+T.end+'. Ele produziu este texto, escrito ou falado: '+JSON.stringify(t)+'. Escolha o nível em que ele deve estudar agora: '+LV.slice(Math.max(0,i-1),i+2).join(', ')+'. Na dúvida, o mais baixo. Responda só com JSON {"level":"..","why":"até 35 palavras em português, falando com ele: o que já faz bem e o que falta"}');
+    const l=LV.includes(v?.level)&&Math.abs(LV.indexOf(v.level)-i)<2?v.level:T.end;setLevel(l,String(v?.why||'').slice(0,300))}
+  catch(x){say(aiErr(x));setLevel(T.end,'Definido pelas perguntas de gramática e vocabulário.')}b.disabled=false;b.textContent='Ver meu nível'};
+$('tres').onclick=e=>{if(e.target.dataset.a){T=null;$('ptxt').value='';go('baralho')}};
+
+/* ajustes */
+$('tl').innerHTML=LV.map(l=>`<option value="${l}">${l}, ${LN[l].toLowerCase()}</option>`).join('');$('slev').innerHTML='<option value="">Ainda não sei</option>'+$('tl').innerHTML;
+function drawSet(){$('slev').value=S.level||'';$('lim').value=S.limit;if(document.activeElement!==$('goal')&&!$('goal').value)$('goal').value=S.goal||'';
+  const k=self.claude?.local;$('kform').hidden=!k;$('aist').textContent=k?(k.hasKey()?'Professor ligado com a sua chave.':'Coloque sua chave para ligar o professor. Sem ela, a revisão e a leitura continuam funcionando.'):sample?'O professor usa o Claude da sua conta. Aqui não precisa de chave de API.':'A IA não está disponível nesta tela.';if(k&&!$('amodel').value)$('amodel').value=k.model()}
+$('slev').onchange=()=>{S.level=$('slev').value;S.why='';tlv='';saveS()};$('retest').onclick=startTest;
+$('lim').onchange=()=>{S.limit=+$('lim').value;saveS();cur=null};
+$('gform').onsubmit=e=>{e.preventDefault();S.goal=$('goal').value.trim();saveS();say('Objetivo salvo.')};
+$('kform').onsubmit=e=>{e.preventDefault();self.claude.local.set($('akey').value.trim(),$('amodel').value.trim());$('akey').value='';say('Chave salva neste navegador.');drawSet()};
+$('kdel').onclick=()=>{self.claude.local.set('','');say('Chave apagada.');drawSet()};
+
+/* navegação */
+const V=['hoje','revisar','ler','baralho','evolucao','teste','ajustes'];
+function draw(){({hoje:drawHoje,revisar:drawCard,ler:drawLer,baralho:drawDecks,evolucao(){drawEvo();drawLadder();drawReads()},teste(){},ajustes:drawSet})[view]()}
+function route(){const h=location.hash.slice(1);if(busy)dic.stop().catch(()=>{});view=V.includes(h)?h:'hoje';hush();if(view!=='ler')tid='';document.body.classList.toggle('sun',view==='revisar');for(const v of V)$('v-'+v).hidden=v!==view;document.querySelectorAll('nav a,#gear').forEach(a=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(view==='teste')drawTest();draw();scrollTo(0,0)}
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(view!=='revisar'||e.target.closest('button,input,textarea,select,a,summary')&&e.key===' '||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select'))return;if(e.key===' '&&!open&&cur){e.preventDefault();open=true;drawCard()}else if(open&&/^[1-4]$/.test(e.key))grade(+e.key-1)});
+const F=['topic','fen','fpt','fnote','q','ttopic','goal','ptxt'];
+self.claude?.hot?.snapshot?.(()=>({f:F.map(i=>$(i).value),T,study}));
+const boot=d=>{if(Array.isArray(d?.f))d.f.forEach((v,i)=>{if(v&&F[i])$(F[i]).value=v});if(d?.T)T=d.T;if(d?.study)study=d.study;route()};
+self.claude?.hot?.ready?self.claude.hot.ready(boot):boot(self.claude?.hot?.data);
+
+/* no app Android */
+if(self.claude?.local?.rec===false){micBad=true;recOn=false}
+self.onNoRecording=()=>{micBad=true;recOn=false;keep('recOn','0');say('Este celular não deixa gravar e corrigir ao mesmo tempo. A correção continua funcionando.');drawVoz()};
+self.onListenFail=c=>say(c===1||c===2?'O reconhecimento de voz precisa de internet.':c===12||c===13?'Falta o inglês no reconhecimento de voz do celular. Baixe o idioma nas configurações do app do Google.':'O reconhecimento de voz do celular falhou. Tente de novo.');
+
+/* ligação com a plataforma */
+const use=async n=>{try{return await self.claude?.use(n)}catch{return null}};
+use('tts').then(t=>tts=t);use('sample').then(s=>{sample=s;$('gen').hidden=$('themes').hidden=!s;draw()});
+use('dictation').then(d=>{dic=d;if(d)wireDic();drawVoz();if(view==='teste')$('ptalk').hidden=!d;draw()});
+use('user').then(async u=>{uid=u?await u.id().catch(()=>null):null;drawVoz();draw()});
+(async()=>{
+  const slow=setTimeout(()=>say('Está demorando para carregar seus cartões. Confira a internet.',0),10000);
+  db=await use('db');if(!db){clearTimeout(slow);$('due').textContent='';$('dueT').textContent='Entre na sua conta do Claude para abrir o baralho.';return}
+  const bad=()=>{clearTimeout(slow);say('A conexão com o baralho caiu. Recarregue a página.',0)};
+  try{const s=await db.doc('settings/main').get();if(s.exists)S={...S,...s.data()};const c=await db.doc('settings/coach').get();if(c.exists)coach=c.data()}catch{}
+  const on=(c,f)=>db.collection(c).onSnapshot(s=>{f(s);if(!busy&&view!=='revisar')draw()},bad);
+  on('days',s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());days=o});
+  on('attempts',s=>s.docs.forEach(d=>tries[d.id]=d.data().list||[]));
+  on('readings',s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data().list||[]);reads=o});
+  on('texts',s=>texts=s.docs.map(d=>({id:d.id,...d.data()})));
+  on('decks',s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());decks=o});
+  db.collection('cards').onSnapshot(s=>{if(s.metadata.fromCache&&s.empty)return;clearTimeout(slow);if($('msg').textContent.startsWith('Está demorando'))say('');
+    cards=s.docs.map(d=>({id:d.id,...d.data()}));loaded=true;if(!busy)draw()},bad);
+})();
+setInterval(()=>{if(!busy&&loaded&&(view==='hoje'||view==='revisar'&&!cur))draw()},30000);
+}
+</script></body></html>

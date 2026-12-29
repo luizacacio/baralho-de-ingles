@@ -1,0 +1,54 @@
+# Baralho de inglês
+
+An English-learning app for Brazilian Portuguese speakers. It combines spaced repetition, speaking practice and an AI tutor that adapts to each learner, from A1 to C2.
+
+The interface is in Portuguese.
+
+## Features
+
+- **Level test.** Short adaptive test, then a free writing or speaking answer that the tutor evaluates.
+- **Vocabulary path.** 30 word groups, five per level. The next group opens when 80% of the current one sticks.
+- **Decks.** Ready-made topics, or any topic you type. The AI writes the cards at your level.
+- **Speaking.** Say the sentence and see which words were missed. Your first and latest recordings are kept, so you can hear your progress.
+- **Tutor.** Finds patterns in your mistakes and adds reinforcement cards.
+- **Reading.** Generated texts at your level, with audio and comprehension questions. Read a text aloud to get a score, your speed and the words to practise. Tap a word to make a card.
+
+## Run it
+
+No build step and no dependencies.
+
+```bash
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000 in Chrome. It also works on GitHub Pages.
+
+To turn on the AI tutor, open **Ajustes** and paste your own Anthropic API key. Reviews, audio and speech work without it.
+
+## Your API key
+
+The key is saved in your browser's `localStorage` and sent only to `api.anthropic.com`. There is no server. Use a key with a low spending limit, and do not save it on a shared computer. For a public product, move the calls to a backend instead.
+
+## How it works
+
+| Part | Technology |
+| --- | --- |
+| Interface | HTML, CSS and JavaScript in `index.html` |
+| Scheduling | A variation of the SM-2 algorithm |
+| Speech correction | Word alignment (longest common subsequence) |
+| Storage | IndexedDB |
+| Speech | Web Speech API and MediaRecorder |
+| AI | Anthropic Messages API |
+
+`local.js` connects the page to the browser. The same `index.html` also runs as a Claude artifact, where the platform provides storage, speech and AI.
+
+## Limits
+
+- Speech correction compares words. It does not score accent or individual sounds.
+- In Chrome, speech recognition sends audio to Google.
+- Data stays in one browser and does not sync between devices.
+
+## Next steps
+
+- Pronunciation scores for each sound with Azure AI Speech
+- Accounts and sync between devices

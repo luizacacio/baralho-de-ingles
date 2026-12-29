@@ -1,0 +1,176 @@
+{
+ "texts/a1-first-day": {
+  "body": "Ana is from Brazil. She is thirty years old. Today is her first day at a new job.\n\nThe office is big. There are ten desks and one small kitchen. Her desk is near the window.\n\n\"Hello, I'm Tom,\" says a man. \"Do you want some coffee?\"\n\n\"Yes, please,\" says Ana. She is happy. Tom is nice, and the coffee is good.",
+  "created": 1,
+  "level": "A1",
+  "questions": [
+   {
+    "answer": 1,
+    "options": [
+     "De Portugal",
+     "Do Brasil",
+     "Da Noruega"
+    ],
+    "q": "De onde é a Ana?"
+   },
+   {
+    "answer": 0,
+    "options": [
+     "Perto da janela",
+     "Na cozinha",
+     "Perto da porta"
+    ],
+    "q": "Onde fica a mesa dela?"
+   },
+   {
+    "answer": 2,
+    "options": [
+     "Água",
+     "Um livro",
+     "Café"
+    ],
+    "q": "O que o Tom oferece?"
+   }
+  ],
+  "title": "Ana's First Day"
+ },
+ "texts/a2-broken-printer": {
+  "body": "Yesterday was a busy day for Marcos. He works in IT support at a hospital. At nine o'clock, a nurse called him.\n\n\"The printer isn't working,\" she said. \"I need these papers now!\"\n\nMarcos walked to the third floor. He checked the paper and the ink, but everything was fine. Then he looked behind the desk. The cable was on the floor!\n\nHe connected the cable, and the printer started again. The nurse laughed. \"That was easier than I thought,\" she said.\n\nMarcos smiled. Sometimes the smallest problems look the biggest.",
+  "created": 2,
+  "level": "A2",
+  "questions": [
+   {
+    "answer": 0,
+    "options": [
+     "Num hospital",
+     "Numa escola",
+     "Numa loja"
+    ],
+    "q": "Onde o Marcos trabalha?"
+   },
+   {
+    "answer": 2,
+    "options": [
+     "Estava sem papel",
+     "Estava sem tinta",
+     "O cabo estava solto"
+    ],
+    "q": "Qual era o problema da impressora?"
+   },
+   {
+    "answer": 1,
+    "options": [
+     "Ficou brava",
+     "Riu",
+     "Foi embora"
+    ],
+    "q": "Como a enfermeira reagiu no final?"
+   }
+  ],
+  "title": "The Broken Printer"
+ },
+ "texts/b1-job-interview": {
+  "body": "Rafael had worked in IT for eight years, but he had never done an interview in English. When a company from Ireland invited him to a video call, he almost said no.\n\nInstead, he decided to prepare. He wrote down five stories about problems he had solved, and he practised them aloud every evening. He didn't try to memorise every word. He only wanted to feel comfortable with the main ideas.\n\nOn the day of the interview, his hands were shaking. The first question was simple: \"Tell me about yourself.\" Rafael took a breath and started slowly. After a few minutes, he forgot he was speaking another language.\n\nThen the manager asked something he didn't understand. Rafael didn't pretend. \"Sorry, could you say that in a different way?\" he asked. She smiled and explained it again.\n\nTwo days later, he received an email. The manager wrote that she liked his experience, but what impressed her most was his honesty.",
+  "created": 3,
+  "level": "B1",
+  "questions": [
+   {
+    "answer": 1,
+    "options": [
+     "He memorised every word",
+     "He practised stories aloud",
+     "He took a long course"
+    ],
+    "q": "How did Rafael prepare for the interview?"
+   },
+   {
+    "answer": 0,
+    "options": [
+     "He asked her to say it differently",
+     "He ended the call",
+     "He pretended to understand"
+    ],
+    "q": "What did he do when he didn't understand a question?"
+   },
+   {
+    "answer": 2,
+    "options": [
+     "His accent",
+     "His diploma",
+     "His honesty"
+    ],
+    "q": "What impressed the manager most?"
+   }
+  ],
+  "title": "An Interview in English"
+ },
+ "texts/b2-night-shift": {
+  "body": "The alert came in at 3:12 in the morning. Half asleep, Júlia opened her laptop and saw that one of the main servers had stopped responding. If the system stayed down until the terminal opened, dozens of trucks would be stuck at the gate.\n\nHer first instinct was to restart everything. However, she had learned the hard way that acting quickly isn't the same as acting well. Before touching anything, she checked the logs. The disk was full, and it had been filling up for weeks without anyone noticing.\n\nShe freed some space, brought the service back up, and watched it carefully for twenty minutes. By four o'clock, everything was running smoothly again. She could have gone back to bed and mentioned it to nobody.\n\nInstead, she wrote a short report. It explained what had happened, how it had been fixed, and what should be done to prevent it from happening again. She suggested setting up a warning that would go off long before the disk ran out of space.\n\nAt the next meeting, her manager pointed out that the repair had taken less than an hour, but the report would save them many more. Nobody remembers the incidents that never happen, he said, and that is precisely why they matter.",
+  "created": 4,
+  "level": "B2",
+  "questions": [
+   {
+    "answer": 1,
+    "options": [
+     "A power cut",
+     "A full disk",
+     "A failed update"
+    ],
+    "q": "What caused the server to stop?"
+   },
+   {
+    "answer": 0,
+    "options": [
+     "She wanted to understand the cause first",
+     "She didn't have permission",
+     "She was too tired"
+    ],
+    "q": "Why didn't Júlia restart everything immediately?"
+   },
+   {
+    "answer": 2,
+    "options": [
+     "Hiring another analyst",
+     "Buying a new server",
+     "An early warning for low disk space"
+    ],
+    "q": "What did she suggest?"
+   }
+  ],
+  "title": "The Alert at 3 a.m."
+ },
+ "texts/invisible-architecture": {
+  "body": "Every morning, millions of people unlock their phones, send messages, and pay their bills without acknowledging the extraordinary infrastructure that makes it all possible. Beneath this apparent simplicity lies an intricate network of servers, cables, and protocols, meticulously maintained by professionals whose work is rarely noticed until something fails.\n\nReliability is not accidental. It emerges from thorough planning, rigorous testing, and an unwavering commitment to anticipating the unforeseeable. A seasoned engineer knows that every system, however sophisticated, is inherently vulnerable. Hardware deteriorates, software becomes obsolete, and human beings inevitably make mistakes. Consequently, resilience depends less on preventing every failure than on recovering swiftly when one occurs.\n\nArtificial intelligence has introduced an unprecedented dimension to this landscape. Autonomous agents can now interpret ambiguous requests, orchestrate complex workflows, and identify anomalies that would otherwise remain undetected. Nevertheless, enthusiasm should be tempered by skepticism. An algorithm may be remarkably persuasive and simultaneously wrong, which is why human judgment remains indispensable.\n\nPerhaps the most valuable skill, therefore, is not technical expertise alone, but intellectual curiosity: the willingness to question assumptions, embrace uncertainty, and learn continuously. Technologies will flourish and vanish, yet those who cultivate adaptability will thrive regardless of the circumstances.\n\nLearning a new language demands precisely the same perseverance. At first, unfamiliar sounds feel awkward, and even straightforward sentences seem overwhelming. Gradually, however, hesitation gives way to confidence, and what once appeared insurmountable becomes second nature.",
+  "level": "C1",
+  "questions": [
+   {
+    "answer": 1,
+    "options": [
+     "Preventing every failure",
+     "Recovering quickly after a failure",
+     "Buying better hardware"
+    ],
+    "q": "According to the text, what does resilience mostly depend on?"
+   },
+   {
+    "answer": 1,
+    "options": [
+     "Because algorithms are slow",
+     "Because an algorithm can be persuasive and still wrong",
+     "Because agents cannot read requests"
+    ],
+    "q": "Why does human judgment remain indispensable?"
+   },
+   {
+    "answer": 0,
+    "options": [
+     "Intellectual curiosity",
+     "Technical expertise alone",
+     "Perfect pronunciation"
+    ],
+    "q": "What does the author see as the most valuable skill?"
+   }
+  ],
+  "title": "The Invisible Architecture"
+ }
+}
