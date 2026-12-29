@@ -4,7 +4,7 @@ A small native app in Java that shows the page of this repository and gives it t
 
 ```bash
 sudo apt install aapt apksigner zipalign dalvik-exchange libandroid-23-java default-jdk nodejs npm python3
-bash build.sh   # creates baralho-de-ingles.apk
+bash build.sh   # creates omu.apk
 ```
 
 - `src/`: the Android side. `Listener.java` handles speech recognition without losing words when you pause.

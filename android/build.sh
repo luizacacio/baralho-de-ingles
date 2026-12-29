@@ -19,15 +19,16 @@ if [ ! -d vendor ]; then
   (cd vendor && npm pack --silent microsoft-cognitiveservices-speech-sdk@1.53.0 @fontsource-variable/figtree >/dev/null
    for f in *.tgz; do mkdir "${f%%-[0-9]*}"; tar xzf "$f" -C "${f%%-[0-9]*}" --strip-components=1; done; rm ./*.tgz)
 fi
-cp -r ../css ../js $WWW/
+cp -r ../css ../js ../icon.svg $WWW/
 cp android.js $WWW/js/platform/
 cp "${SEED:-../seed.json}" $WWW/seed.json
 cp vendor/microsoft-*/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js $WWW/speech-sdk.js
 cp vendor/fontsource-*/files/figtree-latin-wght-normal.woff2 $WWW/figtree.woff2
+cp vendor/fontsource-*/files/figtree-latin-ext-wght-normal.woff2 $WWW/figtree-ext.woff2 # the ō
 python3 - $WWW/index.html <<'PY'
 import re, sys
 page = open('../index.html', encoding='utf8').read()
-font = '<style>@font-face { font-family: Figtree; src: url(figtree.woff2) format("woff2"); font-weight: 300 900; }</style>'
+font = '<style>@font-face { font-family: Figtree; src: url(figtree.woff2) format("woff2"); font-weight: 300 900; } @font-face { font-family: Figtree; src: url(figtree-ext.woff2) format("woff2"); font-weight: 300 900; unicode-range: U+0100-02BA; }</style>'
 page, n = re.subn(r'<link\s[^>]*fonts\.googleapis[^>]*>', font, page)
 local = '<script src="js/platform/local.js"></script>'
 assert n == 1 and local in page
@@ -45,7 +46,7 @@ zipalign -f 4 build/app.zip build/aligned.apk
 if [ ! -f "$KEY_DIR/chave.jks" ]; then
   openssl rand -hex 16 > "$KEY_DIR/chave.senha"
   keytool -genkeypair -keystore "$KEY_DIR/chave.jks" -alias app -keyalg RSA -keysize 3072 -validity 10000 \
-    -storepass:file "$KEY_DIR/chave.senha" -dname "CN=Baralho de ingles"
+    -storepass:file "$KEY_DIR/chave.senha" -dname "CN=omu"
 fi
-apksigner sign --ks "$KEY_DIR/chave.jks" --ks-pass "file:$KEY_DIR/chave.senha" --out baralho-de-ingles.apk build/aligned.apk
-apksigner verify --verbose baralho-de-ingles.apk
+apksigner sign --ks "$KEY_DIR/chave.jks" --ks-pass "file:$KEY_DIR/chave.senha" --out omu.apk build/aligned.apk
+apksigner verify --verbose omu.apk
